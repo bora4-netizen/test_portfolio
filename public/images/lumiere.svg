@@ -141,7 +141,7 @@
         </g>
         <text x="286" y="149" fill="#8A7761">{</text>
         <text x="294" y="163" fill="#93C5FD">"guest"<tspan fill="#8A7761">: {</tspan></text>
-        <text x="306" y="177" fill="#93C5FD">"name"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"Bora Chork"</tspan><tspan fill="#8A7761">,</tspan></text>
+        <text x="306" y="177" fill="#93C5FD">"name"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"Chork Bora Yuth"</tspan><tspan fill="#8A7761">,</tspan></text>
         <text x="306" y="191" fill="#93C5FD">"email"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"bora@lumiere.io"</tspan></text>
         <text x="294" y="205" fill="#8A7761">},</text>
         <text x="294" y="219" fill="#93C5FD">"room"<tspan fill="#8A7761">: {</tspan></text>

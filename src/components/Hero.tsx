@@ -1,22 +1,12 @@
-import { motion, Variants } from 'framer-motion';
-import { useMotionValue, useReducedMotion } from 'framer-motion';
-import React, { useState } from 'react';
+import { motion, useMotionValue, useReducedMotion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
-import { LanyardCard } from './LanyardCard';
+import HangingCard from './HangingCard';
+import { useShatterTitle } from './ShatterTitle';
 import { SocialLinks } from './ui/SocialLinks';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const titleLine: Variants = {
-  hidden: { opacity: 0, y: 48, filter: 'blur(10px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.8, ease: EASE },
-  },
-};
 
 const reveal = (delay: number, distance = 24, readyState?: boolean) => ({
   initial: { opacity: 0, y: distance },
@@ -44,7 +34,22 @@ export function Hero({ ready }: HeroProps) {
   const { hero } = portfolio.sections;
   const reducedMotion = useReducedMotion();
 
-  const titleState = ready ? 'visible' : 'hidden';
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sizerRef = useRef<HTMLSpanElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
+
+  const titleLines = [...hero.firstName.split(' '), hero.lastName];
+
+  useShatterTitle({
+    lines: titleLines,
+    ready,
+    reducedMotion: Boolean(reducedMotion),
+    sectionRef,
+    canvasRef,
+    sizerRef,
+    dotRef,
+  });
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -75,6 +80,7 @@ export function Hero({ ready }: HeroProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-labelledby="hero-heading"
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 lg:pb-14 lg:pt-28"
@@ -106,6 +112,12 @@ export function Hero({ ready }: HeroProps) {
         <span className="h-16 w-px bg-gradient-to-b from-transparent via-emerald-400/50 to-transparent" />
       </div>
 
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 z-[8] block h-full w-full"
+        aria-hidden="true"
+      />
+
       <div className="container-wide relative z-10 grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-4 xl:gap-8">
         <div className="flex min-w-0 flex-col items-start">
           <motion.div {...reveal(0.03, 16, ready)} className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
@@ -132,58 +144,41 @@ export function Hero({ ready }: HeroProps) {
             <span className="inline-block h-px w-8 translate-y-[-3px] bg-gradient-to-r from-emerald-400/70 to-transparent" />
           </motion.p>
 
-          <motion.h1
+          <h1
             id="hero-heading"
-            initial="hidden"
-            animate={titleState}
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.11, delayChildren: 0.14 } },
-            }}
-            className="mt-4 font-display text-[clamp(4.2rem,17vw,9rem)] font-bold uppercase leading-[0.84] tracking-[-0.055em] lg:text-[clamp(4.6rem,9.8vw,8.5rm)]"
+            aria-label={titleLines.join(' ')}
+            className="mt-4 w-fit"
           >
-              <div className="relative block w-fit">
-                <span
-                  className="block text-heading select-none"
-                  style={{
-                    '--mouse-x': Math.round(mouseX.get() * 100),
-                    '--mouse-y': Math.round(mouseY.get() * 100),
-                  } as Record<string, number>}
-                >
-                  {['B', 'O', 'R', 'A', 'C', 'H', 'O', 'R', 'K'].map((letter, _i) => (
+            <span
+              ref={sizerRef}
+              aria-hidden="true"
+              className="block w-fit select-none font-cinzel font-black uppercase text-transparent"
+              style={{
+                fontSize: 'clamp(3.25rem, 10vw, 7.5rem)',
+                lineHeight: 1.06,
+                letterSpacing: '0.03em',
+              }}
+            >
+              {titleLines.map((line, index) => (
+                <span key={`${line}-${index}`} className="relative block w-fit whitespace-nowrap">
+                  {line}
+                  {index === titleLines.length - 1 ? (
                     <span
-                      key={letter}
-                      className="inline-block mr-0.5 relative group"
-                    >
-                      {letter}
-                      <span
-                        className="absolute -inset-0 pointer-events-none opacity-0 group-hover:opacity-50 transition-opacity-300"
-                        style={{
-                          background:
-                            'radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(52,211,153,0.3), transparent 50%)',
-                          maskImage: 'url("radial-gradient(circle at 70% 70%, white, transparent 50%)")',
-                          WebkitMaskImage:
-                            'radial-gradient(circle at 70% 70%, white, transparent 50%)',
-                          color: 'transparent',
-                          WebkitTextFillColor: 'transparent',
-                          backgroundClip: 'text',
-                          WebkitBackgroundClip: 'text',
-                        }}
-                      />
-                    </span>
-                  ))}
+                      ref={dotRef}
+                      aria-hidden="true"
+                      className={`title-dot pointer-events-none absolute left-full top-[0.24em] ml-[0.14em] block rounded-full bg-cyan-300 transition-opacity duration-500 ${
+                        ready ? 'opacity-100' : 'opacity-0'
+                      }`}
+                      style={{
+                        width: 'clamp(8px, 0.095em, 12px)',
+                        height: 'clamp(8px, 0.095em, 12px)',
+                      }}
+                    />
+                  ) : null}
                 </span>
-                <motion.span variants={titleLine} className="relative mt-1.5 block w-fit pb-1">
-                <span className="text-gradient inline-block drop-shadow-[0_0_54px_rgba(52,211,153,0.22)]">
-                  {hero.lastName}
-                </span>
-                <span
-                  className="absolute -right-4 top-3 h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_5px_rgba(34,211,238,0.6)] sm:-right-5 sm:top-4 lg:h-2.5 lg:w-2.5"
-                  aria-hidden="true"
-                />
-              </motion.span>
-            </div>
-          </motion.h1>
+              ))}
+            </span>
+          </h1>
 
           <motion.div
             {...reveal(0.28, 20, ready)}
@@ -268,12 +263,12 @@ export function Hero({ ready }: HeroProps) {
         </div>
 
         <motion.div
-          className="relative flex min-w-0 items-center justify-center lg:justify-end xl:justify-center"
+          className="relative flex min-w-0 items-center justify-center lg:self-start lg:justify-end xl:justify-center"
           initial={{ opacity: 0, y: 40, scale: 0.94 }}
           animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.94 }}
           transition={{ duration: 0.95, delay: ready ? 0.18 : 0, ease: EASE }}
         >
-          <LanyardCard />
+          <HangingCard />
         </motion.div>
       </div>
 

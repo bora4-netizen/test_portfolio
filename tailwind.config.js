@@ -49,6 +49,7 @@ export default {
       },
       fontFamily: {
         display: ['"Sora Variable"', 'Sora', 'system-ui', 'sans-serif'],
+        cinzel: ['Cinzel', 'serif'],
         sans: ['"Manrope Variable"', 'Manrope', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

@@ -10,6 +10,7 @@ interface LogoProps {
 export function Logo({ className = '', showSubtitle = true, onClick }: LogoProps) {
   const gradientId = useId();
   const { firstName, lastName, title, name } = portfolio.profile;
+  const brandFirstName = firstName.split(' ')[0];
 
   return (
     <a
@@ -56,7 +57,7 @@ export function Logo({ className = '', showSubtitle = true, onClick }: LogoProps
 
       <span className="flex flex-col leading-none">
         <span className="font-display text-[15px] font-bold tracking-[0.12em] text-heading sm:text-base">
-          {firstName}
+          {brandFirstName}
           <span className="text-emerald-400">.</span>
           {lastName}
         </span>

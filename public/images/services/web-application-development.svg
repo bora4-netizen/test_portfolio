@@ -116,7 +116,7 @@
       <circle cx="191" cy="303" r="7" fill="#173B4D" stroke="#22D3EE" stroke-opacity=".35"/>
       <circle cx="191" cy="301.5" r="2.4" fill="#7DD3FC"/>
       <path d="M186.8 307C188 304.4 194 304.4 195.2 307Z" fill="#7DD3FC"/>
-      <text x="203" y="302.6" font-family="system-ui, sans-serif" font-size="5.8" font-weight="600" fill="#D8F3FF">Bora C.</text>
+      <text x="203" y="302.6" font-family="system-ui, sans-serif" font-size="5.8" font-weight="600" fill="#D8F3FF">Chork B.</text>
       <text x="203" y="309.6" font-family="ui-monospace, monospace" font-size="4" fill="#5E879C">ADMIN</text>
       <rect x="184" y="330" width="56" height="22" rx="7" fill="#34D399" fill-opacity=".08" stroke="#34D399" stroke-opacity=".22"/>
       <circle cx="194" cy="341" r="2.5" fill="#34D399"/>
@@ -125,7 +125,7 @@
 
       <!-- main header -->
       <text x="270" y="96" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F0F9FF">Dashboard overview</text>
-      <text x="270" y="106.5" font-family="system-ui, sans-serif" font-size="5.8" fill="#6E98AD">Welcome back, Bora. Here's what's happening today.</text>
+      <text x="270" y="106.5" font-family="system-ui, sans-serif" font-size="5.8" fill="#6E98AD">Welcome back, Chork Bora Yuth. Here's what's happening today.</text>
       <rect x="548" y="85" width="54" height="19" rx="9.5" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".11"/>
       <text x="575" y="97.4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="5.8" font-weight="600" fill="#D8F3FF">Last 30 days</text>
       <rect x="608" y="85" width="16" height="19" rx="8" fill="#22D3EE" fill-opacity=".13" stroke="#22D3EE" stroke-opacity=".3"/>

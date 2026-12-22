@@ -7,7 +7,10 @@ import { SectionHeading } from './ui/SectionHeading';
 export function About() {
   const { profile } = portfolio;
   const { about } = portfolio.sections;
-  const initials = `${profile.firstName.charAt(0)}${profile.lastName.charAt(0)}`;
+  const initials = profile.name
+    .split(' ')
+    .map((part) => part.charAt(0))
+    .join('');
   const reducedMotion = useReducedMotion();
 
   const tiltX = useMotionValue(0);

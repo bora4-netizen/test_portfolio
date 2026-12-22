@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Portfolio of Bora Chork — Full-Stack Developer.",
+  "description": "Portfolio of Chork Bora Yuth — Full-Stack Developer.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -62,7 +62,29 @@
   img {
     max-width: 100%;
   }
+}
 
+@keyframes titleDotPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px 5px rgba(34, 211, 238, 0.72),
+      0 0 38px 10px rgba(52, 211, 153, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 28px 9px rgba(34, 211, 238, 0.96),
+      0 0 54px 15px rgba(52, 211, 153, 0.45);
+  }
+}
+
+.title-dot {
+  animation: titleDotPulse 2.8s ease-in-out infinite;
+  will-change: transform, box-shadow;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;

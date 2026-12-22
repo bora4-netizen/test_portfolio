@@ -292,9 +292,9 @@ export interface PortfolioData {
 }
 
 const profile: Profile = {
-  name: 'Bora Chork',
-  firstName: 'BORA',
-  lastName: 'CHORK',
+  name: 'Chork Bora Yuth',
+  firstName: 'CHORK BORA',
+  lastName: 'YUTH',
   title: 'Full-Stack Developer',
   location: 'Cambodia',
   availability: 'Available for Opportunities',
@@ -327,13 +327,13 @@ export const portfolio: PortfolioData = {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      handle: 'Bora Chork',
+      handle: 'Chork Bora Yuth',
       href: 'https://www.linkedin.com/in/bora-chork',
     },
     {
       id: 'facebook',
       label: 'Facebook',
-      handle: 'Bora Chork',
+      handle: 'Chork Bora Yuth',
       href: 'https://www.facebook.com/bora.chork',
     },
     {
@@ -354,8 +354,8 @@ export const portfolio: PortfolioData = {
 
     hero: {
       eyebrow: "Hello, I'm",
-      firstName: 'BORA',
-      lastName: 'CHORK',
+      firstName: 'CHORK BORA',
+      lastName: 'YUTH',
       role: 'Full-Stack Developer',
       intro:
         'I build modern web applications from frontend to backend, combining clean interfaces, functional systems, and thoughtful details to create meaningful digital experiences.',
@@ -363,7 +363,7 @@ export const portfolio: PortfolioData = {
       secondaryCta: { label: 'Contact Me', href: '#contact' },
       scrollLabel: 'Scroll to explore',
       idCard: {
-        idNumber: 'BC-2026-001',
+        idNumber: 'CBY-2026-001',
         role: 'FULL-STACK DEVELOPER',
         clearance: 'FULL-STACK',
         issued: '2026',
@@ -397,7 +397,7 @@ export const portfolio: PortfolioData = {
         },
       ],
       portrait: '/images/bora-chork.png',
-      portraitAlt: 'Portrait of Bora Chork, Full-Stack Developer',
+      portraitAlt: 'Portrait of Chork Bora Yuth, Full-Stack Developer',
       quote: 'Build with purpose. Refine with care.',
       statusTitle: 'Currently',
       statusText: 'Learning, building, and open to new opportunities.',
@@ -583,13 +583,13 @@ export const portfolio: PortfolioData = {
         {
           id: 'bora-portfolio',
           index: '01',
-          title: 'Bora Portfolio',
+          title: 'Chork Bora Yuth Portfolio',
           category: 'PERSONAL PROJECT',
           description:
             'A modern developer portfolio featuring interactive 3D visuals, animations, and responsive design.',
           technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js'],
           image: '/images/projects/bora-portfolio.svg',
-          imageAlt: 'Preview of the Bora Portfolio website with a dark emerald hero and developer ID card',
+          imageAlt: 'Preview of the Chork Bora Yuth Portfolio website with a dark emerald hero and developer ID card',
           liveUrl: 'https://bora-portfolio-jade.vercel.app/',
           githubUrl: '',
         },
@@ -724,8 +724,8 @@ export const portfolio: PortfolioData = {
 
     footer: {
       tagline: 'Building thoughtful digital experiences from frontend to backend.',
-      copyrightName: 'BORA CHORK',
-      credit: 'Designed and developed with passion by BORA CHORK.',
+      copyrightName: 'CHORK BORA YUTH',
+      credit: 'Designed and developed with passion by CHORK BORA YUTH.',
       quickLinksLabel: 'Explore',
       contactLabel: 'Get in touch',
       socialLabel: 'Connect',
