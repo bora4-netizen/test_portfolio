@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="sr-title sr-desc">
+  <title id="sr-title">SwiftRide transportation platform preview</title>
+  <desc id="sr-desc">A dark navigation dashboard showing a live city map, an active ride route, and ride booking details.</desc>
+  <defs>
+    <linearGradient id="sr-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06101A"/>
+      <stop offset="1" stop-color="#071521"/>
+    </linearGradient>
+    <linearGradient id="sr-map" x1="80" y1="102" x2="548" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C2230"/>
+      <stop offset=".55" stop-color="#0A1925"/>
+      <stop offset="1" stop-color="#08141E"/>
+    </linearGradient>
+    <linearGradient id="sr-route" x1="180" y1="380" x2="430" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="sr-card" x1="566" y1="102" x2="776" y2="316" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122C3A"/>
+      <stop offset="1" stop-color="#0A1A25"/>
+    </linearGradient>
+    <linearGradient id="sr-btn" x1="578" y1="270" x2="764" y2="302" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="sr-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 210) rotate(90) scale(180)">
+      <stop stop-color="#22D3EE" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sr-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#7DD3FC" fill-opacity=".13"/>
+    </pattern>
+    <filter id="sr-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity=".5"/>
+    </filter>
+    <filter id="sr-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="sr-screen">
+      <rect x="0" y="34" width="800" height="466"/>
+    </clipPath>
+    <clipPath id="sr-map-clip">
+      <rect x="80" y="102" width="468" height="368" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sr-bg)"/>
+
+  <g clip-path="url(#sr-screen)">
+    <rect x="0" y="34" width="800" height="466" fill="url(#sr-glow)"/>
+    <rect x="80" y="34" width="720" height="466" fill="url(#sr-grid)" opacity=".55"/>
+
+    <!-- Sidebar -->
+    <rect x="0" y="34" width="58" height="466" fill="#061019"/>
+    <line x1="58" y1="34" x2="58" y2="500" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <rect x="16" y="52" width="26" height="26" rx="8" fill="#22D3EE" fill-opacity=".13" stroke="#22D3EE" stroke-opacity=".55"/>
+    <path d="M23 60C26 58 31 57 35 58C34 63 30 68 25 70C24 66 23 63 23 60Z" fill="#34D399"/>
+    <path d="M26 65L33 59" stroke="#061019" stroke-width="1.1" stroke-linecap="round"/>
+    <g>
+      <rect x="13" y="112" width="32" height="32" rx="10" fill="#22D3EE" fill-opacity=".14"/>
+      <path d="M23 134V121L35 128L23 134Z" fill="#22D3EE" stroke="#22D3EE" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+    <g fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 163L29 167L38 163M20 169L29 173L38 169M29 157V173"/>
+      <circle cx="29" cy="206" r="5"/>
+      <path d="M29 198C24 198 21 201 21 206C21 212 29 219 29 219C29 219 37 212 37 206C37 201 34 198 29 198Z"/>
+      <circle cx="29" cy="252" r="6"/>
+      <path d="M25 251C25 249 27 248 29 248C31 248 33 249 33 251C33 254 29 256 29 258"/>
+      <rect x="22" y="289" width="14" height="14" rx="3"/>
+      <path d="M25 292L29 300L33 292"/>
+    </g>
+    <circle cx="29" cy="462" r="11" fill="#122835" stroke="#FFFFFF" stroke-opacity=".15"/>
+    <text x="29" y="465.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#E0F2FE">B</text>
+    <circle cx="37" cy="453" r="2.5" fill="#34D399" stroke="#061019" stroke-width="1.2"/>
+
+    <!-- Top bar -->
+    <text x="82" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.6" letter-spacing="1.2" fill="#5E879C">CURRENT LOCATION</text>
+    <text x="82" y="75" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#F0F9FF">Riverside District</text>
+    <path d="M218 70L222 74L226 70" fill="none" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="390" y="51" width="176" height="30" rx="15" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <circle cx="407" cy="65" r="4.6" fill="none" stroke="#7DD3FC" stroke-width="1.4"/>
+    <line x1="410.5" y1="68.5" x2="414" y2="72" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="422" y="68.3" font-family="system-ui, sans-serif" font-size="8.2" fill="#6D8EA3">Search destinations...</text>
+    <circle cx="610" cy="66" r="13" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <path d="M604 63V69M604 61V61.5M610 63V69M610 61V61.5M616 63V69M616 61V61.5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="654" cy="66" r="13" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <path d="M654 72V61M650 64L654 60L658 64" fill="none" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="702" cy="66" r="14" fill="#123240" stroke="#22D3EE" stroke-opacity=".4"/>
+    <text x="702" y="69.6" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#E0F2FE">BC</text>
+    <circle cx="713" cy="56" r="3" fill="#34D399" stroke="#071019" stroke-width="1.3"/>
+
+    <!-- Map panel -->
+    <g>
+      <rect x="80" y="102" width="468" height="368" rx="18" fill="url(#sr-map)"/>
+      <g clip-path="url(#sr-map-clip)">
+        <!-- city blocks -->
+        <g fill="#0F2938" fill-opacity=".8">
+          <path d="M96 122H178V170H96Z"/>
+          <path d="M196 122H284V158H196Z"/>
+          <path d="M304 122H382V178H304Z"/>
+          <path d="M402 122H470V154H402Z"/>
+          <path d="M488 122H532V196H488Z"/>
+          <path d="M96 190H160V248H96Z"/>
+          <path d="M180 180H262V232H180Z"/>
+          <path d="M320 198H398V248H320Z"/>
+          <path d="M418 176H472V224H418Z"/>
+          <path d="M96 270H142V330H96Z"/>
+          <path d="M256 252H332V296H256Z"/>
+          <path d="M404 244H486V292H404Z"/>
+          <path d="M96 350H176V430H96Z"/>
+          <path d="M198 316H260V386H198Z"/>
+          <path d="M280 314H358V374H280Z"/>
+          <path d="M378 312H448V356H378Z"/>
+          <path d="M470 312H532V420H470Z"/>
+          <path d="M200 404H292V452H200Z"/>
+          <path d="M312 394H406V444H312Z"/>
+        </g>
+        <!-- park + water -->
+        <path d="M350 384C378 366 428 372 452 396C470 414 454 442 420 448C386 454 344 438 336 414C332 402 338 392 350 384Z" fill="#0F3B3B" fill-opacity=".75"/>
+        <path d="M108 260C130 270 144 286 166 292C188 298 200 316 222 328" fill="none" stroke="#0B3046" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+        <path d="M108 260C130 270 144 286 166 292C188 298 200 316 222 328" fill="none" stroke="#123F5B" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+
+        <!-- street grid -->
+        <g fill="none" stroke="#1A3B4D" stroke-width="2" stroke-opacity=".9">
+          <path d="M86 178H542M86 240H542M86 300H542M86 368H542"/>
+          <path d="M170 110V462M272 110V462M370 110V462M462 110V462"/>
+        </g>
+        <g fill="none" stroke="#21495E" stroke-width="3.4" stroke-opacity=".85" stroke-linecap="round">
+          <path d="M92 214C190 206 288 236 386 226C446 220 494 214 540 222"/>
+          <path d="M244 112C236 190 254 288 238 458"/>
+          <path d="M426 112C438 194 432 318 454 458"/>
+        </g>
+
+        <!-- active route -->
+        <path d="M150 398C142 356 188 340 232 326C290 308 298 264 352 246C388 234 404 202 434 182" fill="none" stroke="#22D3EE" stroke-opacity=".22" stroke-width="10" stroke-linecap="round" filter="url(#sr-blur)"/>
+        <path d="M150 398C142 356 188 340 232 326C290 308 298 264 352 246C388 234 404 202 434 182" fill="none" stroke="url(#sr-route)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>
+        <path d="M150 398C142 356 188 340 232 326C290 308 298 264 352 246C388 234 404 202 434 182" fill="none" stroke="url(#sr-route)" stroke-width="1.3" stroke-opacity=".4" stroke-linecap="round"/>
+        <!-- alternative route -->
+        <path d="M150 398C206 394 244 402 300 392C356 382 400 322 434 182" fill="none" stroke="#64748B" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round"/>
+
+        <!-- pickup marker -->
+        <circle cx="150" cy="398" r="15" fill="#34D399" fill-opacity=".14"/>
+        <circle cx="150" cy="398" r="8" fill="#06131B" stroke="#34D399" stroke-width="3"/>
+        <circle cx="150" cy="398" r="2.4" fill="#34D399"/>
+        <!-- destination marker -->
+        <path d="M434 182C434 182 421 168 421 158C421 150.5 426.8 145 434 145C441.2 145 447 150.5 447 158C447 168 434 182 434 182Z" fill="#22D3EE" stroke="#06131B" stroke-width="1.5"/>
+        <circle cx="434" cy="158" r="4.5" fill="#06131B"/>
+        <!-- car marker on route -->
+        <g transform="translate(316 258) rotate(-43)">
+          <circle r="13" fill="#22D3EE" fill-opacity=".18"/>
+          <circle r="7.5" fill="#E0F2FE" stroke="#22D3EE" stroke-width="2"/>
+          <rect x="-3.2" y="-5.2" width="6.4" height="10.4" rx="2.4" fill="#0B1B27"/>
+          <rect x="-2" y="-3.4" width="4" height="3.4" rx="1" fill="#7DD3FC"/>
+        </g>
+
+        <!-- labels -->
+        <g font-family="system-ui, sans-serif" font-size="6.4" font-weight="600" letter-spacing=".4">
+          <text x="110" y="148" fill="#4F758B">DOWNTOWN</text>
+          <text x="356" y="426" fill="#3FA9A0">RIVERSIDE PARK</text>
+          <text x="385" y="140" fill="#4F758B">TECH PARK</text>
+        </g>
+
+        <!-- Floating map controls -->
+        <rect x="94" y="116" width="112" height="27" rx="13.5" fill="#07131D" fill-opacity=".86" stroke="#FFFFFF" stroke-opacity=".12"/>
+        <circle cx="108" cy="129.5" r="3" fill="#34D399"/>
+        <text x="117" y="132.6" font-family="system-ui, sans-serif" font-size="7.2" font-weight="600" fill="#E0F2FE">Live tracking</text>
+        <rect x="500" y="124" width="34" height="68" rx="11" fill="#07131D" fill-opacity=".88" stroke="#FFFFFF" stroke-opacity=".12"/>
+        <text x="517" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#94A3B8">+</text>
+        <line x1="508" y1="151" x2="526" y2="151" stroke="#FFFFFF" stroke-opacity=".12"/>
+        <text x="517" y="167" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#94A3B8">−</text>
+        <circle cx="517" cy="181" r="3" fill="none" stroke="#22D3EE" stroke-width="1.2"/>
+        <circle cx="517" cy="181" r="1" fill="#22D3EE"/>
+
+        <!-- ETA bubble -->
+        <g filter="url(#sr-shadow)">
+          <rect x="358" y="198" width="94" height="30" rx="10" fill="#0B1D29" stroke="#22D3EE" stroke-opacity=".3"/>
+          <text x="370" y="211" font-family="ui-monospace, monospace" font-size="4.8" letter-spacing=".8" fill="#5E879C">ARRIVAL</text>
+          <text x="370" y="221.5" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#E0F2FE">4 min away</text>
+          <path d="M360 226L352 232L360 234Z" fill="#0B1D29"/>
+        </g>
+      </g>
+      <rect x="80" y="102" width="468" height="368" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity=".09"/>
+    </g>
+
+    <!-- Right panel: ride card -->
+    <g filter="url(#sr-shadow)">
+      <rect x="566" y="102" width="210" height="214" rx="18" fill="url(#sr-card)" stroke="#FFFFFF" stroke-opacity=".11"/>
+      <text x="582" y="125" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="1.2" fill="#6D93A8">YOUR RIDE</text>
+      <circle cx="746" cy="122" r="4" fill="#34D399"/>
+      <circle cx="746" cy="122" r="8" fill="#34D399" fill-opacity=".15"/>
+      <text x="582" y="145" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#F0F9FF">Tesla Model 3</text>
+      <text x="582" y="158" font-family="system-ui, sans-serif" font-size="7.4" fill="#7FA2B5">Electric • 4 seats • QR-2048</text>
+
+      <!-- Driver row -->
+      <circle cx="594" cy="183" r="13" fill="#173B4D" stroke="#22D3EE" stroke-opacity=".4"/>
+      <circle cx="594" cy="180" r="4.5" fill="#7DD3FC"/>
+      <path d="M586.5 191C588 186 600 186 601.5 191Z" fill="#7DD3FC"/>
+      <text x="615" y="181" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#E0F2FE">Daniel K.</text>
+      <text x="615" y="190.5" font-family="system-ui, sans-serif" font-size="6.6" fill="#7FA2B5">★ 4.96 · 2,140 trips</text>
+      <rect x="712" y="173" width="48" height="19" rx="9.5" fill="#22D3EE" fill-opacity=".11" stroke="#22D3EE" stroke-opacity=".28"/>
+      <text x="736" y="185.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.8" font-weight="600" fill="#A5F3FC">ARRIVING</text>
+
+      <line x1="582" y1="205" x2="760" y2="205" stroke="#FFFFFF" stroke-opacity=".08"/>
+
+      <!-- trip progress -->
+      <circle cx="586" cy="224" r="3.4" fill="#34D399"/>
+      <circle cx="586" cy="258" r="3.4" fill="none" stroke="#22D3EE" stroke-width="1.4"/>
+      <path d="M586 232V248" stroke="#FFFFFF" stroke-opacity=".16" stroke-dasharray="1.5 2.5"/>
+      <text x="598" y="227" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#E0F2FE">Riverside District</text>
+      <text x="598" y="236" font-family="system-ui, sans-serif" font-size="6.2" fill="#6D8EA3">Pickup · 08:42 PM</text>
+      <text x="598" y="261" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#E0F2FE">Bora's Studio</text>
+      <text x="598" y="270" font-family="system-ui, sans-serif" font-size="6.2" fill="#6D8EA3">Dropoff · 08:56 PM</text>
+
+      <rect x="580" y="282" width="182" height="24" rx="12" fill="url(#sr-btn)"/>
+      <text x="671" y="297.6" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#04141C">Track ride  →</text>
+    </g>
+
+    <!-- Right panel: quick booking -->
+    <rect x="566" y="330" width="210" height="140" rx="18" fill="#0A1925" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <text x="582" y="353" font-family="system-ui, sans-serif" font-size="9.4" font-weight="700" fill="#E0F2FE">Book a new ride</text>
+    <text x="760" y="353" text-anchor="end" font-family="ui-monospace, monospace" font-size="5.6" fill="#5E879C">QUICK</text>
+    <g>
+      <rect x="580" y="364" width="56" height="54" rx="11" fill="#22D3EE" fill-opacity=".1" stroke="#22D3EE" stroke-opacity=".35"/>
+      <path d="M600 381L606 390H594L600 381ZM598 388H610L612 394H596L598 388Z" fill="#7DD3FC"/>
+      <text x="608" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6.4" font-weight="600" fill="#A5F3FC">Economy</text>
+    </g>
+    <g>
+      <rect x="643" y="364" width="56" height="54" rx="11" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <path d="M660 383H676L679 392V396H657V392L660 383Z" fill="#94A3B8"/>
+      <text x="671" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6.4" font-weight="600" fill="#94A3B8">Comfort</text>
+    </g>
+    <g>
+      <rect x="706" y="364" width="54" height="54" rx="11" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <path d="M724 382L738 382L735 394H728L724 382Z" fill="#94A3B8"/>
+      <text x="733" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6.4" font-weight="600" fill="#94A3B8">XL</text>
+    </g>
+    <rect x="580" y="430" width="182" height="26" rx="13" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".11"/>
+    <circle cx="595" cy="443" r="4.6" fill="none" stroke="#34D399" stroke-width="1.3"/>
+    <path d="M592.8 443L594.4 444.6L597.4 441.4" fill="none" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="605" y="446" font-family="system-ui, sans-serif" font-size="7.2" font-weight="500" fill="#BFDCEB">Schedule for later</text>
+    <path d="M735 443H747M743 439L747 443L743 447" fill="none" stroke="#7DD3FC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Browser chrome -->
+  <rect width="800" height="34" fill="#050D15"/>
+  <line x1="0" y1="34" x2="800" y2="34" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <circle cx="22" cy="17" r="4" fill="#FB7185"/>
+  <circle cx="36" cy="17" r="4" fill="#FBBF24"/>
+  <circle cx="50" cy="17" r="4" fill="#34D399"/>
+  <rect x="270" y="8" width="260" height="18" rx="9" fill="#02070C" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <circle cx="282" cy="17" r="2.4" fill="#34D399" fill-opacity=".8"/>
+  <text x="400" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" fill="#7FA2B5">swiftride.vercel.app/dashboard</text>
+  <circle cx="772" cy="17" r="1.5" fill="#52697A"/>
+  <circle cx="766" cy="17" r="1.5" fill="#52697A"/>
+  <circle cx="760" cy="17" r="1.5" fill="#52697A"/>
+</svg>

@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="lm-title lm-desc">
+  <title id="lm-title">Lumière Hotel Booking API preview</title>
+  <desc id="lm-desc">A dark gold-accented API dashboard displaying reservation endpoints, a JSON request, and a successful response.</desc>
+  <defs>
+    <linearGradient id="lm-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D0B0A"/>
+      <stop offset=".55" stop-color="#0F0C09"/>
+      <stop offset="1" stop-color="#090807"/>
+    </linearGradient>
+    <radialGradient id="lm-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(690 80) rotate(135) scale(300 240)">
+      <stop stop-color="#F59E0B" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#D97706" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lm-glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 490) rotate(-45) scale(280 220)">
+      <stop stop-color="#FBBF24" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lm-gold" x1="24" y1="190" x2="120" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset=".5" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="lm-code-bg" x1="258" y1="138" x2="574" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17130F"/>
+      <stop offset="1" stop-color="#0F0D0B"/>
+    </linearGradient>
+    <linearGradient id="lm-panel" x1="24" y1="96" x2="244" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14110E"/>
+      <stop offset="1" stop-color="#0D0B09"/>
+    </linearGradient>
+    <pattern id="lm-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#FDE68A" fill-opacity=".1"/>
+    </pattern>
+    <filter id="lm-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity=".55"/>
+    </filter>
+    <clipPath id="lm-screen">
+      <rect x="0" y="34" width="800" height="466"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#lm-bg)"/>
+
+  <g clip-path="url(#lm-screen)">
+    <rect x="0" y="34" width="800" height="466" fill="url(#lm-glow)"/>
+    <rect x="0" y="34" width="800" height="466" fill="url(#lm-glow2)"/>
+    <rect x="240" y="34" width="560" height="466" fill="url(#lm-dots)" opacity=".5"/>
+
+    <!-- App header -->
+    <rect x="0" y="34" width="800" height="46" fill="#0C0A08" fill-opacity=".8"/>
+    <line x1="0" y1="80" x2="800" y2="80" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <rect x="24" y="47" width="20" height="20" rx="6" fill="#F59E0B" fill-opacity=".13" stroke="#F59E0B" stroke-opacity=".55"/>
+    <path d="M34 51L36.2 55.8L41 58L36.2 60.2L34 65L31.8 60.2L27 58L31.8 55.8L34 51Z" fill="#FBBF24"/>
+    <text x="52" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="#FEF3C7">LUMIÈRE</text>
+    <text x="147" y="61.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.4" letter-spacing="1.1" fill="#8A7761">HOTEL API</text>
+    <rect x="566" y="47" width="88" height="20" rx="10" fill="#34D399" fill-opacity=".08" stroke="#34D399" stroke-opacity=".24"/>
+    <circle cx="578" cy="57" r="2.4" fill="#34D399"/>
+    <text x="585" y="59.8" font-family="system-ui, sans-serif" font-size="6.3" font-weight="600" fill="#A7F3D0">API healthy</text>
+    <rect x="666" y="47" width="58" height="20" rx="10" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="695" y="59.8" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.8" font-weight="600" fill="#D6C5AC">v1.4.2</text>
+    <circle cx="748" cy="57" r="11" fill="#231A10" stroke="#F59E0B" stroke-opacity=".35"/>
+    <text x="748" y="60.3" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6.6" font-weight="700" fill="#FDE68A">BC</text>
+
+    <!-- Endpoint sidebar -->
+    <rect x="24" y="96" width="220" height="378" rx="16" fill="url(#lm-panel)" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <text x="40" y="120" font-family="ui-monospace, monospace" font-size="5.8" font-weight="600" letter-spacing="1.3" fill="#9A876F">ENDPOINTS</text>
+    <circle cx="224" cy="118" r="8" fill="#FFFFFF" fill-opacity=".04"/>
+    <path d="M221 118H227M224 115V121" stroke="#C7B299" stroke-width="1.2" stroke-linecap="round"/>
+    <rect x="40" y="131" width="188" height="26" rx="8" fill="#0A0907" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <circle cx="54" cy="144" r="3.4" fill="none" stroke="#8A7761" stroke-width="1.2"/>
+    <line x1="56.5" y1="146.5" x2="59.5" y2="149.5" stroke="#8A7761" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="66" y="146.7" font-family="system-ui, sans-serif" font-size="6.6" fill="#7A6A57">Search endpoints...</text>
+
+    <text x="40" y="180" font-family="ui-monospace, monospace" font-size="5.2" letter-spacing="1.2" fill="#6D5F50">AUTH</text>
+    <rect x="40" y="190" width="30" height="16" rx="4" fill="#34D399" fill-opacity=".11"/>
+    <text x="55" y="200.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#6EE7B7">POST</text>
+    <text x="78" y="200.7" font-family="ui-monospace, monospace" font-size="6.7" fill="#C7B299">/auth/login</text>
+    <rect x="40" y="212" width="30" height="16" rx="4" fill="#22D3EE" fill-opacity=".1"/>
+    <text x="55" y="222.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#67E8F9">POST</text>
+    <text x="78" y="222.7" font-family="ui-monospace, monospace" font-size="6.7" fill="#C7B299">/auth/register</text>
+
+    <text x="40" y="250" font-family="ui-monospace, monospace" font-size="5.2" letter-spacing="1.2" fill="#6D5F50">ROOMS</text>
+    <rect x="40" y="260" width="26" height="16" rx="4" fill="#818CF8" fill-opacity=".12"/>
+    <text x="53" y="270.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#A5B4FC">GET</text>
+    <text x="74" y="270.7" font-family="ui-monospace, monospace" font-size="6.7" fill="#C7B299">/rooms</text>
+    <rect x="40" y="282" width="26" height="16" rx="4" fill="#818CF8" fill-opacity=".12"/>
+    <text x="53" y="292.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#A5B4FC">GET</text>
+    <text x="74" y="292.7" font-family="ui-monospace, monospace" font-size="6.7" fill="#C7B299">/rooms/{id}</text>
+
+    <text x="40" y="320" font-family="ui-monospace, monospace" font-size="5.2" letter-spacing="1.2" fill="#6D5F50">RESERVATIONS</text>
+    <rect x="36" y="330" width="196" height="26" rx="7" fill="#F59E0B" fill-opacity=".11" stroke="#F59E0B" stroke-opacity=".38"/>
+    <rect x="40" y="335" width="30" height="16" rx="4" fill="#F59E0B" fill-opacity=".22"/>
+    <text x="55" y="345.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#FCD34D">POST</text>
+    <text x="78" y="345.7" font-family="ui-monospace, monospace" font-size="6.7" font-weight="600" fill="#FEF3C7">/reservations</text>
+    <rect x="40" y="362" width="26" height="16" rx="4" fill="#818CF8" fill-opacity=".12"/>
+    <text x="53" y="372.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#A5B4FC">GET</text>
+    <text x="74" y="372.7" font-family="ui-monospace, monospace" font-size="6.7" fill="#C7B299">/reservations</text>
+    <rect x="40" y="384" width="26" height="16" rx="4" fill="#FB7185" fill-opacity=".1"/>
+    <text x="53" y="394.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.2" font-weight="700" fill="#FDA4AF">DEL</text>
+    <text x="74" y="394.7" font-family="ui-monospace, monospace" font-size="6.7" fill="#C7B299">/reservations/{id}</text>
+
+    <line x1="40" y1="416" x2="228" y2="416" stroke="#FFFFFF" stroke-opacity=".07"/>
+    <text x="40" y="435" font-family="ui-monospace, monospace" font-size="5.4" letter-spacing=".7" fill="#8A7761">BASE URL</text>
+    <text x="40" y="449" font-family="ui-monospace, monospace" font-size="6.2" fill="#D6C5AC">api.lumiere.hotel/v1</text>
+    <circle cx="45" cy="462" r="2.4" fill="#34D399"/>
+    <text x="53" y="464.3" font-family="ui-monospace, monospace" font-size="5.2" fill="#8A7761">JWT secured · TLS 1.3</text>
+
+    <!-- Request code editor -->
+    <g filter="url(#lm-shadow)">
+      <rect x="258" y="96" width="316" height="378" rx="16" fill="url(#lm-code-bg)" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <rect x="258" y="96" width="316" height="32" rx="16" fill="#1A1611"/>
+      <rect x="258" y="114" width="316" height="14" fill="#1A1611"/>
+      <line x1="258" y1="128" x2="574" y2="128" stroke="#FFFFFF" stroke-opacity=".08"/>
+      <circle cx="274" cy="112" r="2" fill="#FB7185"/>
+      <circle cx="282" cy="112" r="2" fill="#FBBF24"/>
+      <circle cx="290" cy="112" r="2" fill="#34D399"/>
+      <rect x="302" y="100" width="128" height="24" rx="7" fill="#0F0D0A" stroke="#FFFFFF" stroke-opacity=".08"/>
+      <text x="316" y="115.6" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#FDE68A">POST</text>
+      <text x="340" y="115.6" font-family="ui-monospace, monospace" font-size="6.5" fill="#E7DCCB">/reservations</text>
+      <circle cx="550" cy="112" r="3" fill="#F59E0B" fill-opacity=".8"/>
+      <text x="558" y="114.5" font-family="ui-monospace, monospace" font-size="5" fill="#8A7761">JSON</text>
+
+      <!-- code body -->
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.2">
+        <g fill="#5C5043" font-size="6.2">
+          <text x="270" y="149">1</text>
+          <text x="270" y="163">2</text>
+          <text x="270" y="177">3</text>
+          <text x="270" y="191">4</text>
+          <text x="270" y="205">5</text>
+          <text x="270" y="219">6</text>
+          <text x="270" y="233">7</text>
+          <text x="270" y="247">8</text>
+          <text x="270" y="261">9</text>
+          <text x="270" y="275">10</text>
+          <text x="270" y="289">11</text>
+          <text x="270" y="303">12</text>
+          <text x="270" y="317">13</text>
+          <text x="270" y="331">14</text>
+        </g>
+        <text x="286" y="149" fill="#8A7761">{</text>
+        <text x="294" y="163" fill="#93C5FD">"guest"<tspan fill="#8A7761">: {</tspan></text>
+        <text x="306" y="177" fill="#93C5FD">"name"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"Bora Chork"</tspan><tspan fill="#8A7761">,</tspan></text>
+        <text x="306" y="191" fill="#93C5FD">"email"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"bora@lumiere.io"</tspan></text>
+        <text x="294" y="205" fill="#8A7761">},</text>
+        <text x="294" y="219" fill="#93C5FD">"room"<tspan fill="#8A7761">: {</tspan></text>
+        <text x="306" y="233" fill="#93C5FD">"type"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"Deluxe Suite"</tspan><tspan fill="#8A7761">,</tspan></text>
+        <text x="306" y="247" fill="#93C5FD">"nights"<tspan fill="#8A7761">: </tspan><tspan fill="#F59E0B">3</tspan></text>
+        <text x="294" y="261" fill="#8A7761">},</text>
+        <text x="294" y="275" fill="#93C5FD">"checkIn"<tspan fill="#8A7761">: </tspan><tspan fill="#FCD34D">"2026-07-12"</tspan><tspan fill="#8A7761">,</tspan></text>
+        <text x="294" y="289" fill="#93C5FD">"guests"<tspan fill="#8A7761">: </tspan><tspan fill="#F59E0B">2</tspan></text>
+        <text x="286" y="303" fill="#8A7761">}</text>
+        <text x="294" y="317" fill="#8A7761">// → 201 Created</text>
+      </g>
+
+      <!-- code footer -->
+      <line x1="258" y1="382" x2="574" y2="382" stroke="#FFFFFF" stroke-opacity=".08"/>
+      <text x="274" y="401" font-family="ui-monospace, monospace" font-size="5.6" fill="#8A7761">Content-Type: application/json</text>
+      <text x="558" y="401" text-anchor="end" font-family="ui-monospace, monospace" font-size="5.6" fill="#6D5F50">UTF-8</text>
+      <rect x="272" y="416" width="118" height="30" rx="15" fill="url(#lm-gold)"/>
+      <text x="331" y="434.2" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700" fill="#201305">Send request  →</text>
+      <rect x="400" y="416" width="64" height="30" rx="15" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="432" y="434.2" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" font-weight="600" fill="#D6C5AC">Save</text>
+      <circle cx="544" cy="431" r="10" fill="#34D399" fill-opacity=".09" stroke="#34D399" stroke-opacity=".25"/>
+      <path d="M539.8 431L542.8 434L548.4 428.2" fill="none" stroke="#6EE7B7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Response card -->
+    <g filter="url(#lm-shadow)">
+      <rect x="588" y="96" width="188" height="166" rx="16" fill="#12100D" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="604" y="119" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="1.1" fill="#9A876F">RESPONSE</text>
+      <rect x="706" y="107" width="54" height="18" rx="9" fill="#34D399" fill-opacity=".1" stroke="#34D399" stroke-opacity=".28"/>
+      <text x="733" y="119" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6" font-weight="700" fill="#6EE7B7">201 CREATED</text>
+      <text x="604" y="143" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#FEF3C7">84<tspan font-family="ui-monospace, monospace" font-size="8" font-weight="500" fill="#9A876F"> ms</tspan></text>
+      <text x="700" y="138" font-family="ui-monospace, monospace" font-size="5.4" fill="#8A7761">BOOKING ID</text>
+      <text x="700" y="148" font-family="ui-monospace, monospace" font-size="6.4" font-weight="600" fill="#FCD34D">LMR-20481</text>
+      <line x1="604" y1="158" x2="760" y2="158" stroke="#FFFFFF" stroke-opacity=".08"/>
+      <g font-family="ui-monospace, monospace" font-size="6.2">
+        <text x="604" y="174" fill="#8A7761">"status"<tspan fill="#8A7761">: </tspan><tspan fill="#6EE7B7">"CONFIRMED"</tspan><tspan fill="#8A7761">,</tspan></text>
+        <text x="604" y="188" fill="#8A7761">"roomId"<tspan>: </tspan><tspan fill="#F59E0B">402</tspan><tspan>,</tspan></text>
+        <text x="604" y="202" fill="#8A7761">"total"<tspan>: </tspan><tspan fill="#FCD34D">"$1,240"</tspan><tspan>,</tspan></text>
+        <text x="604" y="216" fill="#8A7761">"payment"<tspan>: </tspan><tspan fill="#67E8F9">"PENDING"</tspan><tspan>,</tspan></text>
+        <text x="604" y="230" fill="#8A7761">"token"<tspan>: </tspan><tspan fill="#F59E0B">"eyJhbGciOi..."</tspan></text>
+        <text x="604" y="246" fill="#8A7761">}</text>
+      </g>
+    </g>
+
+    <!-- Architecture card -->
+    <rect x="588" y="276" width="188" height="198" rx="16" fill="#12100D" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="604" y="299" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="1.1" fill="#9A876F">ARCHITECTURE</text>
+    <text x="760" y="299" text-anchor="end" font-family="ui-monospace, monospace" font-size="5.4" fill="#6D5F50">SPRING BOOT</text>
+
+    <!-- nodes -->
+    <path d="M630 330H650M694 330H714M650 341V358M650 388V400M762 358V400" fill="none" stroke="#F59E0B" stroke-opacity=".35" stroke-width="1.3" stroke-dasharray="2 3"/>
+    <g>
+      <rect x="604" y="316" width="48" height="28" rx="8" fill="#1B160F" stroke="#F59E0B" stroke-opacity=".3"/>
+      <text x="628" y="333.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#FDE68A">CLIENT</text>
+      <rect x="652" y="316" width="44" height="28" rx="8" fill="#F59E0B" fill-opacity=".13" stroke="#F59E0B" stroke-opacity=".5"/>
+      <text x="674" y="330.8" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.5" font-weight="700" fill="#FCD34D">SPRING</text>
+      <text x="674" y="338.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5" fill="#D6A748">BOOT</text>
+      <rect x="706" y="316" width="54" height="28" rx="8" fill="#1B160F" stroke="#F59E0B" stroke-opacity=".3"/>
+      <text x="733" y="333.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#FDE68A">REST API</text>
+    </g>
+    <line x1="644" y1="354" x2="760" y2="354" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <g>
+      <rect x="604" y="364" width="92" height="36" rx="9" fill="#17130F" stroke="#FFFFFF" stroke-opacity=".09"/>
+      <circle cx="618" cy="377" r="5" fill="#22D3EE" fill-opacity=".13" stroke="#22D3EE" stroke-opacity=".5"/>
+      <path d="M615.6 377C615.6 374.6 618 374.6 618 377V380H620V376C620 374 622 374 622 376V380" fill="none" stroke="#67E8F9" stroke-width=".9"/>
+      <text x="630" y="378.3" font-family="ui-monospace, monospace" font-size="5.6" font-weight="600" fill="#E7DCCB">MySQL</text>
+      <text x="630" y="386.5" font-family="ui-monospace, monospace" font-size="4.6" fill="#8A7761">RESERVATIONS</text>
+    </g>
+    <g>
+      <rect x="704" y="364" width="56" height="36" rx="9" fill="#17130F" stroke="#FFFFFF" stroke-opacity=".09"/>
+      <path d="M718 374L726 378V386L718 390L710 386V378L718 374Z" fill="none" stroke="#6EE7B7" stroke-width="1"/>
+      <text x="732" y="381.3" font-family="ui-monospace, monospace" font-size="5.4" font-weight="600" fill="#E7DCCB">JWT</text>
+      <text x="732" y="389" font-family="ui-monospace, monospace" font-size="4.4" fill="#8A7761">AUTH</text>
+    </g>
+    <line x1="604" y1="416" x2="760" y2="416" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text x="604" y="433" font-family="system-ui, sans-serif" font-size="6.5" fill="#9A876F">Average response time</text>
+    <text x="760" y="433" text-anchor="end" font-family="ui-monospace, monospace" font-size="6.2" font-weight="600" fill="#FCD34D">92 ms</text>
+    <rect x="604" y="442" width="156" height="4" rx="2" fill="#FFFFFF" fill-opacity=".07"/>
+    <rect x="604" y="442" width="118" height="4" rx="2" fill="url(#lm-gold)"/>
+    <text x="604" y="461" font-family="ui-monospace, monospace" font-size="5" fill="#6D5F50">UPTIME 99.98%</text>
+    <text x="760" y="461" text-anchor="end" font-family="ui-monospace, monospace" font-size="5" fill="#6D5F50">24H</text>
+  </g>
+
+  <!-- Browser chrome -->
+  <rect width="800" height="34" fill="#090706"/>
+  <line x1="0" y1="34" x2="800" y2="34" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <circle cx="22" cy="17" r="4" fill="#FB7185"/>
+  <circle cx="36" cy="17" r="4" fill="#FBBF24"/>
+  <circle cx="50" cy="17" r="4" fill="#34D399"/>
+  <rect x="270" y="8" width="260" height="18" rx="9" fill="#030202" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <rect x="282" y="13.5" width="6" height="7" rx="1.5" fill="none" stroke="#F59E0B" stroke-width="1"/>
+  <text x="400" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" fill="#A89276">lumiere-api.up.railway.app/docs</text>
+  <circle cx="772" cy="17" r="1.5" fill="#665646"/>
+  <circle cx="766" cy="17" r="1.5" fill="#665646"/>
+  <circle cx="760" cy="17" r="1.5" fill="#665646"/>
+</svg>

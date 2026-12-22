@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="cc-title cc-desc">
+  <title id="cc-title">Cherry Cheeks Cosmetic Shop project preview</title>
+  <desc id="cc-desc">A soft rose and plum e-commerce hero for Cherry Cheeks skincare with serum, cream, and balm products.</desc>
+  <defs>
+    <linearGradient id="cc-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B0F14"/>
+      <stop offset=".55" stop-color="#170D12"/>
+      <stop offset="1" stop-color="#110A0D"/>
+    </linearGradient>
+    <radialGradient id="cc-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(590 262) rotate(90) scale(240 250)">
+      <stop stop-color="#FB7185" stop-opacity=".44"/>
+      <stop offset=".52" stop-color="#F472B6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cc-glow-left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 470) rotate(-40) scale(320 220)">
+      <stop stop-color="#FDBA74" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#FDBA74" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cc-disc" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(566 210) rotate(56) scale(250)">
+      <stop stop-color="#3A1D28"/>
+      <stop offset=".62" stop-color="#28141D"/>
+      <stop offset="1" stop-color="#1A0E13"/>
+    </radialGradient>
+    <linearGradient id="cc-rose-text" x1="46" y1="262" x2="322" y2="288" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDA4AF"/>
+      <stop offset=".55" stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#F0ABFC"/>
+    </linearGradient>
+    <linearGradient id="cc-cta" x1="48" y1="360" x2="200" y2="402" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDA4AF"/>
+      <stop offset=".52" stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="cc-bottle" x1="543" y1="200" x2="625" y2="398" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#57303C"/>
+      <stop offset=".45" stop-color="#321B24"/>
+      <stop offset="1" stop-color="#1F1117"/>
+    </linearGradient>
+    <linearGradient id="cc-liquid" x1="584" y1="300" x2="584" y2="392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDA4AF"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="cc-cap" x1="560" y1="160" x2="600" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4A2A35"/>
+      <stop offset=".45" stop-color="#2A151E"/>
+      <stop offset="1" stop-color="#180C11"/>
+    </linearGradient>
+    <linearGradient id="cc-jar" x1="650" y1="318" x2="742" y2="406" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE3E8"/>
+      <stop offset=".5" stop-color="#F3BFCC"/>
+      <stop offset="1" stop-color="#D995A7"/>
+    </linearGradient>
+    <linearGradient id="cc-tube" x1="464" y1="294" x2="510" y2="396" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE7EC"/>
+      <stop offset=".48" stop-color="#F9A8B8"/>
+      <stop offset="1" stop-color="#EC6E8A"/>
+    </linearGradient>
+    <linearGradient id="cc-podium" x1="440" y1="408" x2="742" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3A1D28"/>
+      <stop offset=".5" stop-color="#24131B"/>
+      <stop offset="1" stop-color="#170D12"/>
+    </linearGradient>
+    <pattern id="cc-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FBCFE8" fill-opacity=".15"/>
+    </pattern>
+    <filter id="cc-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#090305" flood-opacity=".7"/>
+    </filter>
+    <filter id="cc-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="cc-screen">
+      <rect x="0" y="34" width="800" height="466"/>
+    </clipPath>
+    <clipPath id="cc-bottle-clip">
+      <rect x="543" y="193" width="82" height="206" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#cc-bg)"/>
+
+  <g clip-path="url(#cc-screen)">
+    <rect x="0" y="34" width="800" height="466" fill="url(#cc-glow)"/>
+    <rect x="0" y="34" width="800" height="466" fill="url(#cc-glow-left)"/>
+    <rect x="400" y="34" width="400" height="466" fill="url(#cc-dots)" opacity=".7"/>
+    <path d="M372 34H374V500H372Z" fill="#FFFFFF" fill-opacity=".03"/>
+
+    <!-- Brand navigation -->
+    <g>
+      <circle cx="51" cy="66" r="5.2" fill="#FB7185"/>
+      <circle cx="61" cy="69" r="5.2" fill="#F43F5E"/>
+      <path d="M51 60C52 52 58 48 66 48M61 63C63 56 68 53 72 53" fill="none" stroke="#86EFAC" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M64 51C69 48 75 50 77 54C72 57 66 55 64 51Z" fill="#6EE7B7"/>
+    </g>
+    <text x="84" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" letter-spacing="2.3" fill="#FFF1F2">CHERRY CHEEKS</text>
+
+    <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500">
+      <text x="467" y="68" fill="#FDE7EC">Shop</text>
+      <text x="520" y="68" fill="#F9A8D4">About</text>
+      <rect x="520" y="75" width="28" height="1.5" rx=".75" fill="#FB7185"/>
+      <text x="573" y="68" fill="#D6B4BF">Journal</text>
+      <text x="634" y="68" fill="#D6B4BF">Contact</text>
+    </g>
+    <circle cx="720" cy="62" r="14" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M715 59H725L723.5 70H716.5L715 59Z" fill="none" stroke="#FDE7EC" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M717.5 59V56.8C717.5 54 722.5 54 722.5 56.8V59" fill="none" stroke="#FDE7EC" stroke-width="1.2"/>
+    <circle cx="731" cy="51" r="4.5" fill="#FB7185"/>
+    <text x="731" y="53.4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="5.8" font-weight="700" fill="#2A0C15">2</text>
+
+    <!-- Hero copy -->
+    <rect x="48" y="138" width="22" height="1.4" fill="#FB7185"/>
+    <text x="78" y="141.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7" font-weight="600" letter-spacing="1.5" fill="#F9A8D4">SKIN FIRST • NEW SEASON</text>
+
+    <text x="45" y="216" font-family="Georgia, 'Times New Roman', serif" font-size="69" font-weight="700" letter-spacing="-2" fill="#FFF1F2">Glow,</text>
+    <text x="45" y="281" font-family="Georgia, 'Times New Roman', serif" font-size="69" font-style="italic" font-weight="700" letter-spacing="-2" fill="url(#cc-rose-text)">naturally.</text>
+    <path d="M50 295C96 304 152 304 206 295C242 289 272 291 300 297" fill="none" stroke="#FB7185" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+
+    <text x="48" y="326" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#D6B4BF">Clean, effective skincare crafted to bring out your</text>
+    <text x="48" y="341" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#D6B4BF">natural glow — every single day.</text>
+
+    <rect x="48" y="362" width="160" height="37" rx="18.5" fill="url(#cc-cta)"/>
+    <text x="128" y="384.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.4" font-weight="700" fill="#270E17">Shop the collection  →</text>
+    <text x="226" y="385" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.4" font-weight="600" fill="#FDE7EC">Our story</text>
+    <line x1="226" y1="390" x2="270" y2="390" stroke="#FB7185" stroke-opacity=".55"/>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="6" letter-spacing=".8" fill="#C7A0AD">
+      <circle cx="53" cy="430" r="6" fill="#FB7185" fill-opacity=".14" stroke="#FB7185" stroke-opacity=".4"/>
+      <path d="M50.5 430L52.4 432L55.6 428.3" fill="none" stroke="#FDA4AF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="64" y="432.5">VEGAN FORMULAS</text>
+      <circle cx="161" cy="430" r="6" fill="#FB7185" fill-opacity=".14" stroke="#FB7185" stroke-opacity=".4"/>
+      <path d="M158.5 430L160.4 432L163.6 428.3" fill="none" stroke="#FDA4AF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="172" y="432.5">CRUELTY FREE</text>
+    </g>
+
+    <!-- Product stage -->
+    <circle cx="590" cy="264" r="164" fill="url(#cc-disc)" stroke="#FBCFE8" stroke-opacity=".15"/>
+    <circle cx="590" cy="264" r="180" fill="none" stroke="#FB7185" stroke-opacity=".22" stroke-dasharray="3 8"/>
+    <path d="M447 196A180 180 0 0 1 573 85" fill="none" stroke="#FDA4AF" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="757" cy="210" r="3.5" fill="#FDE7EC" fill-opacity=".65"/>
+    <circle cx="431" cy="346" r="2.5" fill="#FB7185" fill-opacity=".7"/>
+
+    <!-- Podium -->
+    <ellipse cx="590" cy="420" rx="156" ry="21" fill="url(#cc-podium)" stroke="#F9A8D4" stroke-opacity=".25"/>
+    <ellipse cx="590" cy="415" rx="138" ry="14" fill="#3A1D28" fill-opacity=".65"/>
+    <ellipse cx="588" cy="426" rx="118" ry="12" fill="#090305" fill-opacity=".65" filter="url(#cc-blur)"/>
+
+    <!-- Tube (left) -->
+    <g transform="rotate(-8 485 376)" filter="url(#cc-shadow)">
+      <rect x="464" y="294" width="42" height="104" rx="13" fill="url(#cc-tube)" stroke="#FFF1F2" stroke-opacity=".45"/>
+      <path d="M469 294H501" stroke="#7F1D3A" stroke-opacity=".3" stroke-width="2"/>
+      <rect x="467" y="386" width="36" height="25" rx="6" fill="url(#cc-cap)"/>
+      <line x1="473" y1="393" x2="497" y2="393" stroke="#FFFFFF" stroke-opacity=".16"/>
+      <rect x="469" y="320" width="32" height="48" rx="5" fill="#FFF1F2" fill-opacity=".9"/>
+      <text x="485" y="338" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-weight="700" fill="#5C1B31">Petal</text>
+      <text x="485" y="348" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="#5C1B31">balm</text>
+      <line x1="476" y1="355" x2="494" y2="355" stroke="#FB7185" stroke-opacity=".6"/>
+      <text x="485" y="362" text-anchor="middle" font-family="ui-monospace, monospace" font-size="3.8" letter-spacing=".5" fill="#8B4459">15 G</text>
+      <rect x="469" y="304" width="4" height="72" rx="2" fill="#FFFFFF" fill-opacity=".22"/>
+    </g>
+
+    <!-- Serum bottle (center) -->
+    <g filter="url(#cc-shadow)">
+      <ellipse cx="584" cy="165" rx="11" ry="13" fill="url(#cc-cap)" stroke="#FDA4AF" stroke-opacity=".35"/>
+      <rect x="570" y="176" width="28" height="20" rx="4.5" fill="url(#cc-cap)" stroke="#F9A8D4" stroke-opacity=".28"/>
+      <line x1="575" y1="181" x2="593" y2="181" stroke="#FFFFFF" stroke-opacity=".17" stroke-linecap="round"/>
+      <rect x="543" y="193" width="82" height="206" rx="24" fill="url(#cc-bottle)" stroke="#FDA4AF" stroke-opacity=".5" stroke-width="1.4"/>
+      <g clip-path="url(#cc-bottle-clip)">
+        <rect x="543" y="310" width="82" height="89" fill="url(#cc-liquid)" fill-opacity=".72"/>
+        <path d="M543 311C562 303 607 303 625 311" fill="none" stroke="#FFE4E6" stroke-opacity=".35"/>
+        <rect x="552" y="204" width="7" height="170" rx="3.5" fill="#FFFFFF" fill-opacity=".2"/>
+        <rect x="614" y="220" width="3" height="130" rx="1.5" fill="#FFFFFF" fill-opacity=".08"/>
+      </g>
+      <rect x="554" y="241" width="60" height="86" rx="10" fill="#FDE7EC" stroke="#FFFFFF" stroke-opacity=".5"/>
+      <circle cx="584" cy="257" r="5" fill="#FB7185"/>
+      <path d="M584 252C586 247 591 246 594 247C592 251 588 253 584 252Z" fill="#6EE7B7"/>
+      <text x="584" y="274" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#3B1723">Dew</text>
+      <text x="584" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.8" font-weight="700" letter-spacing="1.8" fill="#8C3D55">SERUM</text>
+      <line x1="564" y1="294" x2="604" y2="294" stroke="#FB7185" stroke-opacity=".5"/>
+      <text x="584" y="304" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="4.6" letter-spacing=".7" fill="#9A5C6D">30 ML / 1.0 FL OZ</text>
+      <rect x="555" y="314" width="58" height="5" rx="2.5" fill="#3B1723"/>
+      <text x="584" y="318.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="3.4" letter-spacing="1.2" fill="#FDE7EC">CHERRY CHEEKS</text>
+    </g>
+
+    <!-- Cream jar (right) -->
+    <g filter="url(#cc-shadow)">
+      <rect x="652" y="320" width="92" height="86" rx="19" fill="url(#cc-jar)" stroke="#FFF1F2" stroke-opacity=".5"/>
+      <rect x="651" y="301" width="94" height="27" rx="11" fill="url(#cc-cap)" stroke="#FDA4AF" stroke-opacity=".32"/>
+      <line x1="660" y1="308" x2="736" y2="308" stroke="#FFFFFF" stroke-opacity=".18" stroke-linecap="round"/>
+      <rect x="662" y="340" width="72" height="46" rx="9" fill="#FFF1F2" fill-opacity=".72"/>
+      <text x="698" y="358" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" fill="#4B1B2B">Glow</text>
+      <text x="698" y="371" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.2" font-weight="700" letter-spacing="1.6" fill="#9A425C">CREAM</text>
+      <rect x="660" y="330" width="6" height="60" rx="3" fill="#FFFFFF" fill-opacity=".32"/>
+      <text x="698" y="398" text-anchor="middle" font-family="ui-monospace, monospace" font-size="4" letter-spacing="1.1" fill="#8C3D55">50 ML</text>
+    </g>
+
+    <!-- Botanicals & cherries -->
+    <g>
+      <path d="M518 402C509 384 507 366 512 350" fill="none" stroke="#86EFAC" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="506" cy="370" rx="10" ry="4.2" transform="rotate(-38 506 370)" fill="#6EE7B7" fill-opacity=".72"/>
+      <ellipse cx="519" cy="358" rx="9" ry="3.8" transform="rotate(28 519 358)" fill="#34D399" fill-opacity=".65"/>
+      <ellipse cx="510" cy="386" rx="9" ry="3.6" transform="rotate(-24 510 386)" fill="#6EE7B7" fill-opacity=".55"/>
+      <path d="M744 397C752 382 757 370 758 356" fill="none" stroke="#86EFAC" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="757" cy="375" rx="8" ry="3.5" transform="rotate(52 757 375)" fill="#6EE7B7" fill-opacity=".65"/>
+      <ellipse cx="748" cy="383" rx="8" ry="3.2" transform="rotate(35 748 383)" fill="#34D399" fill-opacity=".6"/>
+    </g>
+    <g>
+      <path d="M625 405C626 394 630 388 635 384M633 405C634 396 638 391 643 388" fill="none" stroke="#86EFAC" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="624" cy="406" r="7" fill="#FB7185"/>
+      <circle cx="634" cy="405" r="7" fill="#F43F5E"/>
+      <circle cx="621.5" cy="403.5" r="1.8" fill="#FFF1F2" fill-opacity=".5"/>
+    </g>
+
+    <!-- Floating badges -->
+    <g>
+      <rect x="676" y="152" width="86" height="29" rx="14.5" fill="#1D1016" fill-opacity=".88" stroke="#FBCFE8" stroke-opacity=".2"/>
+      <text x="690" y="170.3" font-size="9" fill="#FDE68A">★</text>
+      <text x="702" y="170.3" font-family="system-ui, sans-serif" font-size="7.6" font-weight="600" fill="#FFE4E6">Bestseller</text>
+    </g>
+    <g>
+      <rect x="432" y="196" width="98" height="33" rx="12" fill="#1D1016" fill-opacity=".88" stroke="#FBCFE8" stroke-opacity=".2"/>
+      <circle cx="447" cy="212.5" r="7" fill="#34D399" fill-opacity=".15" stroke="#6EE7B7" stroke-opacity=".5"/>
+      <path d="M450 210.5C449 214 446 215 443.5 214.5C444 211.5 447 209.5 450 210.5Z" fill="#6EE7B7"/>
+      <text x="460" y="211.3" font-family="system-ui, sans-serif" font-size="7.4" font-weight="600" fill="#FFE4E6">Clean beauty</text>
+      <text x="460" y="220" font-family="ui-monospace, monospace" font-size="4.8" letter-spacing=".7" fill="#B88A99">PLANT POWERED</text>
+    </g>
+
+    <!-- Sparkles -->
+    <path d="M457 146L459.5 153.5L467 156L459.5 158.5L457 166L454.5 158.5L447 156L454.5 153.5L457 146Z" fill="#FDE7EC" fill-opacity=".7"/>
+    <path d="M708 264L710 269L715 271L710 273L708 278L706 273L701 271L706 269L708 264Z" fill="#FDA4AF" fill-opacity=".65"/>
+    <circle cx="675" cy="109" r="2" fill="#FBCFE8" fill-opacity=".55"/>
+    <circle cx="447" cy="289" r="1.8" fill="#FDE7EC" fill-opacity=".45"/>
+  </g>
+
+  <!-- Browser chrome -->
+  <rect width="800" height="34" fill="#130B0F"/>
+  <line x1="0" y1="34" x2="800" y2="34" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <circle cx="22" cy="17" r="4" fill="#FB7185"/>
+  <circle cx="36" cy="17" r="4" fill="#FBBF24"/>
+  <circle cx="50" cy="17" r="4" fill="#34D399"/>
+  <rect x="270" y="8" width="260" height="18" rx="9" fill="#0A0608" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <circle cx="282" cy="17" r="2.4" fill="#FB7185" fill-opacity=".85"/>
+  <text x="400" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" fill="#C7A0AD">cherry-cheeks.vercel.app/about</text>
+  <circle cx="772" cy="17" r="1.5" fill="#7A5866"/>
+  <circle cx="766" cy="17" r="1.5" fill="#7A5866"/>
+  <circle cx="760" cy="17" r="1.5" fill="#7A5866"/>
+</svg>
