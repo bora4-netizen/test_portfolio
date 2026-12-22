@@ -17,6 +17,7 @@ const BARCODE_BARS = [
 ];
 
 const SPRING = { stiffness: 180, damping: 14, mass: 1 };
+const PENDULAR_SPRING = { stiffness: 180, damping: 14, mass: 1 };
 
 export function LanyardCard() {
   const { profile } = portfolio;
@@ -26,7 +27,7 @@ export function LanyardCard() {
 
   const rotateX = useSpring(0, reduceMotion ? { stiffness: 0 } : SPRING);
   const rotateY = useSpring(0, reduceMotion ? { stiffness: 0 } : SPRING);
-  const rotateZ = useSpring(0, reduceMotion ? { stiffness: 0 } : SPRING);
+  const rotateZ = useSpring(0, reduceMotion ? { stiffness: 0 } : PENDULAR_SPRING);
   const scale = useSpring(1, reduceMotion ? { stiffness: 0 } : SPRING);
   const glareX = useSpring(50, { stiffness: 130, damping: 22 });
   const glareY = useSpring(50, { stiffness: 130, damping: 22 });
@@ -52,6 +53,7 @@ export function LanyardCard() {
 
     rotateY.set(pointerX * 15);
     rotateX.set(pointerY * -15);
+    rotateZ.set(pointerX * 10);
     scale.set(1 + pointerX * 0.02 + pointerY * 0.02);
     glareX.set(50 + pointerX * 70);
     glareY.set(50 + pointerY * 70);
@@ -201,7 +203,7 @@ export function LanyardCard() {
             drag
             dragElastic
             dragSnapToOrigin
-            style={{ rotateX, rotateY, scale, transformPerspective: 1100 }}
+            style={{ rotateX, rotateY, rotateZ, scale, transformPerspective: 1100, transformOrigin: 'top center' }}
             className="glow-frame group/card relative overflow-hidden rounded-[26px] border border-white/[0.1] bg-[linear-gradient(155deg,#122529_0%,#0A1619_42%,#070F12_100%)] p-4 shadow-[0_46px_90px_-32px_rgba(0,0,0,0.96),0_0_80px_-30px_rgba(16,185,129,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] will-change-transform"
             aria-label={`${fullName}, ${profile.title} — developer ID card`}
           >

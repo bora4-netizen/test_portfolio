@@ -142,38 +142,38 @@ export function Hero({ ready }: HeroProps) {
             }}
             className="mt-4 font-display text-[clamp(4.2rem,17vw,9rem)] font-bold uppercase leading-[0.84] tracking-[-0.055em] lg:text-[clamp(4.6rem,9.8vw,8.5rm)]"
           >
-            <div className="relative block w-fit">
-              <span
-                className="block text-heading select-none"
-                style={{
-                  '--mouse-x': Math.round(mouseX.get() * 100),
-                  '--mouse-y': Math.round(mouseY.get() * 100),
-                } as Record<string, number>}
-              >
-                {['B', 'O', 'R', 'A', 'C', 'H', 'O', 'R', 'K'].map((letter, _i) => (
-                  <span
-                    key={letter}
-                    className="inline-block mr-0.5 relative group"
-                  >
-                    {letter}
+              <div className="relative block w-fit">
+                <span
+                  className="block text-heading select-none"
+                  style={{
+                    '--mouse-x': Math.round(mouseX.get() * 100),
+                    '--mouse-y': Math.round(mouseY.get() * 100),
+                  } as Record<string, number>}
+                >
+                  {['B', 'O', 'R', 'A', 'C', 'H', 'O', 'R', 'K'].map((letter, _i) => (
                     <span
-                      className="absolute -inset-0 pointer-events-none opacity-0 group-hover:opacity-50 transition-opacity-300"
-                      style={{
-                        background:
-                          'radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(52,211,153,0.3), transparent 50%)',
-                        maskImage: 'url("radial-gradient(circle at 70% 70%, white, transparent 50%)")',
-                        WebkitMaskImage:
-                          'radial-gradient(circle at 70% 70%, white, transparent 50%)',
-                        color: 'transparent',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
-                        WebkitBackgroundClip: 'text',
-                      }}
-                    />
-                  </span>
-                ))}
-              </span>
-              <motion.span variants={titleLine} className="relative mt-1.5 block w-fit pb-1">
+                      key={letter}
+                      className="inline-block mr-0.5 relative group"
+                    >
+                      {letter}
+                      <span
+                        className="absolute -inset-0 pointer-events-none opacity-0 group-hover:opacity-50 transition-opacity-300"
+                        style={{
+                          background:
+                            'radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(52,211,153,0.3), transparent 50%)',
+                          maskImage: 'url("radial-gradient(circle at 70% 70%, white, transparent 50%)")',
+                          WebkitMaskImage:
+                            'radial-gradient(circle at 70% 70%, white, transparent 50%)',
+                          color: 'transparent',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                          WebkitBackgroundClip: 'text',
+                        }}
+                      />
+                    </span>
+                  ))}
+                </span>
+                <motion.span variants={titleLine} className="relative mt-1.5 block w-fit pb-1">
                 <span className="text-gradient inline-block drop-shadow-[0_0_54px_rgba(52,211,153,0.22)]">
                   {hero.lastName}
                 </span>
