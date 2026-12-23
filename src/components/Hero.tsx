@@ -1,5 +1,6 @@
-import { motion, useMotionValue, useReducedMotion } from 'framer-motion';
-import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+
+import { useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import HangingCard from './HangingCard';
@@ -10,8 +11,8 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const reveal = (delay: number, distance = 24, readyState?: boolean) => ({
   initial: { opacity: 0, y: distance },
-  animate: readyState ?? false ? { opacity: 1, y: 0 } : { opacity: 0, y: distance },
-  transition: { duration: 0.72, delay: readyState ?? false ? delay : 0, ease: EASE },
+  animate: readyState ? { opacity: 1, y: 0 } : { opacity: 0, y: distance },
+  transition: { duration: 0.72, delay: readyState ? delay : 0, ease: EASE },
 });
 
 const techCount = portfolio.sections.techStack.categories.reduce(
@@ -51,22 +52,7 @@ export function Hero({ ready }: HeroProps) {
     dotRef,
   });
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const subtitleMouseX = useMotionValue(0);
-  const subtitleMouseY = useMotionValue(0);
-
   const [isHoveringSubtitle, setIsHoveringSubtitle] = useState(false);
-
-  const handlePointerMove = (e: React.MouseEvent) => {
-    if (reducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width);
-    mouseY.set((e.clientY - rect.top) / rect.height);
-    subtitleMouseX.set((e.clientX - rect.left) / rect.width);
-    subtitleMouseY.set((e.clientY - rect.top) / rect.height);
-  };
 
   const handlePointerEnter = () => {
     if (reducedMotion) return;
@@ -182,8 +168,7 @@ export function Hero({ ready }: HeroProps) {
 
           <motion.div
             {...reveal(0.28, 20, ready)}
-            className="mt-7 flex flex-wrap items-center gap-3"
-            onMouseMove={handlePointerMove}
+            className="relative mt-7 flex flex-wrap items-center gap-3"
             onMouseEnter={handlePointerEnter}
             onMouseLeave={handlePointerLeave}
           >
@@ -199,12 +184,17 @@ export function Hero({ ready }: HeroProps) {
             </p>
             <span className="hidden h-1 w-1 rounded-full bg-emerald-400/60 md:block" aria-hidden="true" />
             <span
-              className={`font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500 md:inline transform ${isHoveringSubtitle ? 'rotate-90' : ''}`}
+              className={`hidden font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500 transition-transform duration-300 md:inline-block ${
+                isHoveringSubtitle ? 'rotate-90' : ''
+              }`}
             >
               Frontend × Backend
             </span>
             <span
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 h-px w-0 rounded-full bg-emerald-400/50 transition-all duration-500 ${isHoveringSubtitle ? 'w-full' : 'w-0'}"
+              className={`absolute bottom-0 left-1/2 h-px -translate-x-1/2 rounded-full bg-emerald-400/50 transition-all duration-500 ${
+                isHoveringSubtitle ? 'w-full' : 'w-0'
+              }`}
+              aria-hidden="true"
             />
           </motion.div>
 

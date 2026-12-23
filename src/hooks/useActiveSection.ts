@@ -8,12 +8,12 @@ export function useActiveSection(ids: readonly string[]) {
 
     const update = () => {
       frame = 0;
-      const marker = window.scrollY + window.innerHeight * 0.38;
+      const marker = window.innerHeight * 0.38;
       let current = ids[0] ?? '';
 
       for (const id of ids) {
         const element = document.getElementById(id);
-        if (element && element.offsetTop <= marker) {
+        if (element && element.getBoundingClientRect().top <= marker) {
           current = id;
         }
       }

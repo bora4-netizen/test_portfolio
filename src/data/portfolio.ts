@@ -1,7 +1,6 @@
 import {
   Atom,
   Blocks,
-  BookOpen,
   Braces,
   BriefcaseBusiness,
   Code2,
@@ -23,7 +22,6 @@ import {
   Palette,
   PanelsTopLeft,
   Rocket,
-  School,
   Server,
   Sparkles,
   Table2,
@@ -246,6 +244,7 @@ export interface ContactContent {
   sendingLabel: string;
   successTitle: string;
   successMessage: string;
+  mailtoSuccessMessage: string;
   resetLabel: string;
   fields: {
     name: { label: string; placeholder: string };
@@ -346,7 +345,7 @@ export const portfolio: PortfolioData = {
 
   sections: {
     intro: {
-      wordmark: 'Portofolio',
+      wordmark: 'Portfolio',
       subtitle: 'FULL-STACK DEVELOPER',
       statusText: 'Initializing experience',
       skipLabel: 'Skip intro',
@@ -423,36 +422,8 @@ export const portfolio: PortfolioData = {
           icon: GraduationCap,
         },
         {
-          id: 'previous-1',
-          index: '02',
-          title: 'Previous Education',
-          institution: 'Add institution name',
-          field: 'Add field of study',
-          period: 'Add years attended',
-          status: 'Editable',
-          description:
-            'Add a short summary of your school, coursework, and notable achievements here.',
-          highlights: [],
-          icon: School,
-          editable: true,
-        },
-        {
-          id: 'previous-2',
-          index: '03',
-          title: 'Previous Education',
-          institution: 'Add institution name',
-          field: 'Add field of study',
-          period: 'Add years attended',
-          status: 'Editable',
-          description:
-            'Add a short summary of your school, coursework, and notable achievements here.',
-          highlights: [],
-          icon: BookOpen,
-          editable: true,
-        },
-        {
           id: 'continuous-learning',
-          index: '04',
+          index: '02',
           title: 'Continuous Learning',
           institution: 'Self-Directed Learning',
           field: 'Modern Web Technologies',
@@ -702,8 +673,10 @@ export const portfolio: PortfolioData = {
       formNote: 'Fill in the details below and let’s start the conversation.',
       submitLabel: 'Send Message',
       sendingLabel: 'Sending...',
-      successTitle: 'Message sent successfully',
-      successMessage: "Thanks for reaching out! I'll get back to you soon.",
+      successTitle: 'Thanks for reaching out',
+      successMessage: "Your message has been sent. I'll get back to you soon.",
+      mailtoSuccessMessage:
+        'Your email app should now be open with your message ready to send. Press Send there to deliver it.',
       resetLabel: 'Send another message',
       fields: {
         name: { label: 'Name', placeholder: 'Your full name' },

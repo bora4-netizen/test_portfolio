@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion';
 import { Code2, Quote, Sparkles } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { Reveal } from './ui/Reveal';
@@ -15,9 +15,10 @@ export function About() {
 
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
-  const scaleValue = useMotionValue(1);
+  const scaleValue = useMotionValue(1.05);
   const glareX = useMotionValue(50);
   const glareY = useMotionValue(50);
+  const glareBackground = useMotionTemplate`radial-gradient(220px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.16), transparent 70%)`;
 
   const handlePointerMove = (e: React.MouseEvent) => {
     if (reducedMotion) return;
@@ -26,7 +27,7 @@ export function About() {
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     tiltX.set(x * 20);
     tiltY.set(y * -20);
-    scaleValue.set(1 + x * 0.02 + y * 0.02);
+    scaleValue.set(1.05 + Math.abs(x) * 0.02 + Math.abs(y) * 0.02);
     glareX.set(50 + x * 30);
     glareY.set(50 + y * 30);
   };
@@ -39,7 +40,9 @@ export function About() {
   const handlePointerLeave = () => {
     tiltX.set(0);
     tiltY.set(0);
-    scaleValue.set(1);
+    scaleValue.set(1.05);
+    glareX.set(50);
+    glareY.set(50);
   };
   return (
     <section id="about" className="section-shell">
@@ -190,8 +193,8 @@ export function About() {
                   <motion.img
                     src={about.portrait}
                     alt={about.portraitAlt}
-                    width={900}
-                    height={1350}
+                    width={640}
+                    height={640}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-[50%_22%]"
@@ -199,9 +202,17 @@ export function About() {
                     onMouseEnter={handlePointerEnter}
                     onMouseLeave={handlePointerLeave}
                     style={{
-                      transform: 'translateZ(0) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg) scale(' + scaleValue + ')',
+                      rotateX: tiltX,
+                      rotateY: tiltY,
+                      scale: scaleValue,
+                      transformPerspective: 900,
                       willChange: 'transform',
                     }}
+                  />
+                  <motion.div
+                    className="pointer-events-none absolute inset-0 mix-blend-screen"
+                    style={{ background: glareBackground }}
+                    aria-hidden="true"
                   />
                   <div
                     className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,16,18,0.88)_0%,rgba(7,16,18,0.12)_38%,transparent_60%),radial-gradient(circle_at_75%_28%,rgba(52,211,153,0.2),transparent_44%)]"

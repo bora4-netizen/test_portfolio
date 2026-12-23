@@ -689,8 +689,8 @@ export default function HangingCard() {
                       <div className="hc-portrait-frame aspect-[5/4.2] w-full overflow-hidden">
                         <img
                           alt="Portrait of Chork Bora, Full-Stack Developer"
-                          width="900"
-                          height="1350"
+                          width="640"
+                          height="640"
                           loading="eager"
                           decoding="async"
                           fetchPriority="high"

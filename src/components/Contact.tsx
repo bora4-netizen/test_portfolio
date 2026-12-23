@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -16,6 +16,9 @@ import { SocialLinks } from './ui/SocialLinks';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_ENDPOINT = (
+  import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined
+)?.trim();
 
 type FieldName = 'name' | 'email' | 'subject' | 'message';
 type FormValues = Record<FieldName, string>;
@@ -37,6 +40,7 @@ export function Contact() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>('idle');
+  const [usedMailto, setUsedMailto] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const isSending = status === 'sending';
@@ -84,7 +88,7 @@ export function Contact() {
     }
   };
 
-  const handleBlur = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleBlur = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const field = event.target.name as FieldName;
     const fieldError = validate(values)[field];
 
@@ -113,14 +117,44 @@ export function Contact() {
     }
 
     setStatus('sending');
+    setUsedMailto(false);
 
     try {
-      await new Promise<void>((resolve) => {
-        window.setTimeout(resolve, 1100);
-      });
+      const payload = {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      };
 
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        throw new Error('You appear to be offline.');
+      if (CONTACT_ENDPOINT) {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 12_000);
+
+        let response: Response;
+        try {
+          response = await fetch(CONTACT_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
+
+        if (!response.ok) {
+          throw new Error(`Contact request failed with status ${response.status}`);
+        }
+      } else {
+        const body = `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`;
+        window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+          payload.subject,
+        )}&body=${encodeURIComponent(body)}`;
+        setUsedMailto(true);
       }
 
       setStatus('success');
@@ -133,6 +167,7 @@ export function Contact() {
     setValues(INITIAL_VALUES);
     setErrors({});
     setStatus('idle');
+    setUsedMailto(false);
   };
 
   const fieldA11y = (field: FieldName) => ({
@@ -300,7 +335,7 @@ export function Contact() {
                     {contact.successTitle}
                   </h3>
                   <p className="mt-3 max-w-[38ch] text-sm leading-[1.8] text-slate-400 sm:text-[15px]">
-                    {contact.successMessage}
+                    {usedMailto ? contact.mailtoSuccessMessage : contact.successMessage}
                   </p>
                   <button
                     type="button"
@@ -325,6 +360,7 @@ export function Contact() {
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.45, ease: EASE }}
                   className="relative flex flex-1 flex-col"
+                  aria-busy={isSending}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
