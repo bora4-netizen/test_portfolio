@@ -84,6 +84,37 @@
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.hero-name {
+  font-size: clamp(3.25rem, 6.4vw, 6.75rem);
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.32));
+}
+
+@media (max-width: 639px) {
+  .hero-name {
+    font-size: clamp(2.75rem, 13.5vw, 3.75rem);
+  }
+
+  .section-shell {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+.blink-closed {
+  opacity: 0;
+  transition: opacity 80ms ease-in-out;
+}
+
+.blink.is-closed .blink-closed {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .hero-name > span:first-child {
+    letter-spacing: 0.015em !important;
+  }
+}
+
 @layer base {
   ::-webkit-scrollbar {
     width: 10px;

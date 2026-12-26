@@ -1,8 +1,14 @@
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion';
 import { Code2, Quote, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { portfolio } from '../data/portfolio';
 import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
+
+const CLOSED_PORTRAIT_SRC = '/images/bora-chork-closed.png';
+const EYE_AREA = { left: 0.35, right: 0.65, top: 0.29, bottom: 0.38 };
+const POINTER_BLINK_MS = 250;
+const AUTO_BLINK_MS = 140;
 
 export function About() {
   const { profile } = portfolio;
@@ -19,17 +25,171 @@ export function About() {
   const glareX = useMotionValue(50);
   const glareY = useMotionValue(50);
   const glareBackground = useMotionTemplate`radial-gradient(220px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.16), transparent 70%)`;
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const openPortraitRef = useRef<HTMLImageElement>(null);
+  const [closedPortraitSrc, setClosedPortraitSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    let disposed = false;
+    let loading = false;
+    let loaded = false;
+    let incompatibleAspectRatio = false;
+    let retryCount = 0;
+    let retryTimer: number | null = null;
+    let closedPortrait: HTMLImageElement | null = null;
+    const openPortrait = openPortraitRef.current;
+
+    const checkPortraits = () => {
+      const loadedClosedPortrait = closedPortrait;
+      if (disposed || !loadedClosedPortrait?.naturalWidth || !openPortrait?.naturalWidth) return;
+
+      const openRatio = openPortrait.naturalWidth / openPortrait.naturalHeight;
+      const closedRatio = loadedClosedPortrait.naturalWidth / loadedClosedPortrait.naturalHeight;
+      const matchingAspectRatio = Math.abs(openRatio - closedRatio) < 0.001;
+
+      if (!matchingAspectRatio) {
+        console.warn('Closed portrait aspect ratio does not match the open portrait; blink effect disabled.');
+        incompatibleAspectRatio = true;
+        loading = false;
+        return;
+      }
+
+      loaded = true;
+      loading = false;
+      if (retryTimer !== null) window.clearTimeout(retryTimer);
+      setClosedPortraitSrc(loadedClosedPortrait.src);
+    };
+
+    const retryClosedPortrait = () => {
+      loading = false;
+      if (disposed || loaded || incompatibleAspectRatio || retryTimer !== null) return;
+
+      const delay = Math.min(1000 * 2 ** retryCount, 8000);
+      retryCount += 1;
+      retryTimer = window.setTimeout(() => {
+        retryTimer = null;
+        tryLoadClosedPortrait();
+      }, delay);
+    };
+
+    const tryLoadClosedPortrait = () => {
+      if (disposed || loading || loaded || incompatibleAspectRatio) return;
+
+      loading = true;
+      const image = new Image();
+      closedPortrait = image;
+      image.onload = () => {
+        if (!image.naturalWidth || !image.naturalHeight) {
+          retryClosedPortrait();
+          return;
+        }
+        loading = false;
+        checkPortraits();
+      };
+      image.onerror = retryClosedPortrait;
+
+      const requestUrl = new URL(CLOSED_PORTRAIT_SRC, window.location.href);
+      if (retryCount > 0) requestUrl.searchParams.set('retry', String(retryCount));
+      image.src = requestUrl.href;
+    };
+
+    const retryOnFocus = () => {
+      if (document.visibilityState === 'hidden' || loading || loaded || incompatibleAspectRatio) return;
+      if (retryTimer !== null) {
+        window.clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      loading = false;
+      tryLoadClosedPortrait();
+    };
+
+    openPortrait?.addEventListener('load', checkPortraits);
+    document.addEventListener('visibilitychange', retryOnFocus);
+    window.addEventListener('focus', retryOnFocus);
+    tryLoadClosedPortrait();
+
+    return () => {
+      disposed = true;
+      if (retryTimer !== null) window.clearTimeout(retryTimer);
+      if (closedPortrait) {
+        closedPortrait.onload = null;
+        closedPortrait.onerror = null;
+      }
+      openPortrait?.removeEventListener('load', checkPortraits);
+      document.removeEventListener('visibilitychange', retryOnFocus);
+      window.removeEventListener('focus', retryOnFocus);
+    };
+  }, []);
+
+  useEffect(() => {
+    const portrait = portraitRef.current;
+    if (!portrait || !closedPortraitSrc) return;
+
+    let openTimer: number | null = null;
+    let autoBlinkTimer: number | null = null;
+    let pointerBlinkUntil = 0;
+
+    const reopenEyes = () => {
+      portrait.classList.remove('is-closed');
+      openTimer = null;
+      pointerBlinkUntil = 0;
+    };
+
+    const blink = (duration: number, isPointerBlink: boolean) => {
+      const now = Date.now();
+      if (!isPointerBlink && now < pointerBlinkUntil) return;
+
+      if (isPointerBlink) pointerBlinkUntil = now + duration;
+      if (openTimer !== null) window.clearTimeout(openTimer);
+
+      portrait.classList.add('is-closed');
+      openTimer = window.setTimeout(reopenEyes, duration);
+    };
+
+    const checkEyes = (event: PointerEvent) => {
+      const rect = portrait.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      if (x > EYE_AREA.left && x < EYE_AREA.right && y > EYE_AREA.top && y < EYE_AREA.bottom) {
+        blink(POINTER_BLINK_MS, true);
+      }
+    };
+
+    const scheduleAutomaticBlink = () => {
+      if (reducedMotion) return;
+
+      autoBlinkTimer = window.setTimeout(() => {
+        if (Date.now() >= pointerBlinkUntil) blink(AUTO_BLINK_MS, false);
+        scheduleAutomaticBlink();
+      }, 3000 + Math.random() * 3000);
+    };
+
+    document.addEventListener('pointermove', checkEyes, { passive: true });
+    document.addEventListener('pointerdown', checkEyes);
+    scheduleAutomaticBlink();
+
+    return () => {
+      document.removeEventListener('pointermove', checkEyes);
+      document.removeEventListener('pointerdown', checkEyes);
+      if (openTimer !== null) window.clearTimeout(openTimer);
+      if (autoBlinkTimer !== null) window.clearTimeout(autoBlinkTimer);
+      portrait.classList.remove('is-closed');
+    };
+  }, [closedPortraitSrc, reducedMotion]);
 
   const handlePointerMove = (e: React.MouseEvent) => {
-    if (reducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    tiltX.set(x * 20);
-    tiltY.set(y * -20);
-    scaleValue.set(1.05 + Math.abs(x) * 0.02 + Math.abs(y) * 0.02);
-    glareX.set(50 + x * 30);
-    glareY.set(50 + y * 30);
+
+    if (!reducedMotion) {
+      tiltX.set(x * 20);
+      tiltY.set(y * -20);
+      scaleValue.set(1.05 + Math.abs(x) * 0.02 + Math.abs(y) * 0.02);
+      glareX.set(50 + x * 30);
+      glareY.set(50 + y * 30);
+    }
   };
 
   const handlePointerEnter = () => {
@@ -189,8 +349,15 @@ export function About() {
                   }}
                   aria-hidden="true"
                 />
-                <div className="relative h-full w-full overflow-hidden rounded-full border-[5px] border-[#071012] bg-ink-900 shadow-[0_0_60px_-8px_rgba(52,211,153,0.55),inset_0_0_30px_rgba(0,0,0,0.8)]">
+                <div
+                  ref={portraitRef}
+                  className="blink portrait-hover-zone relative h-full w-full overflow-hidden rounded-full border-[5px] border-[#071012] bg-ink-900 shadow-[0_0_60px_-8px_rgba(52,211,153,0.55),inset_0_0_30px_rgba(0,0,0,0.8)]"
+                  onMouseMove={handlePointerMove}
+                  onMouseEnter={handlePointerEnter}
+                  onMouseLeave={handlePointerLeave}
+                >
                   <motion.img
+                    ref={openPortraitRef}
                     src={about.portrait}
                     alt={about.portraitAlt}
                     width={640}
@@ -198,9 +365,6 @@ export function About() {
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-[50%_22%]"
-                    onMouseMove={handlePointerMove}
-                    onMouseEnter={handlePointerEnter}
-                    onMouseLeave={handlePointerLeave}
                     style={{
                       rotateX: tiltX,
                       rotateY: tiltY,
@@ -209,23 +373,41 @@ export function About() {
                       willChange: 'transform',
                     }}
                   />
+                  {closedPortraitSrc ? (
+                    <motion.img
+                      src={closedPortraitSrc}
+                      alt=""
+                      aria-hidden="true"
+                      width={640}
+                      height={640}
+                      decoding="async"
+                      className="blink-closed pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_22%]"
+                      style={{
+                        rotateX: tiltX,
+                        rotateY: tiltY,
+                        scale: scaleValue,
+                        transformPerspective: 900,
+                        willChange: 'transform, opacity',
+                      }}
+                    />
+                  ) : null}
                   <motion.div
                     className="pointer-events-none absolute inset-0 mix-blend-screen"
                     style={{ background: glareBackground }}
                     aria-hidden="true"
                   />
                   <div
-                    className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,16,18,0.88)_0%,rgba(7,16,18,0.12)_38%,transparent_60%),radial-gradient(circle_at_75%_28%,rgba(52,211,153,0.2),transparent_44%)]"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(7,16,18,0.88)_0%,rgba(7,16,18,0.12)_38%,transparent_60%),radial-gradient(circle_at_75%_28%,rgba(52,211,153,0.2),transparent_44%)]"
                     aria-hidden="true"
                   />
                   <div
-                    className="absolute inset-0 rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.7),inset_0_0_0_1px_rgba(255,255,255,0.09)]"
+                    className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.7),inset_0_0_0_1px_rgba(255,255,255,0.09)]"
                     aria-hidden="true"
                   />
                 </div>
 
                 <div
-                  className="absolute -inset-4 animate-spin-slow rounded-full border border-dashed border-emerald-300/30"
+                  className="pointer-events-none absolute -inset-4 animate-spin-slow rounded-full border border-dashed border-emerald-300/30"
                   aria-hidden="true"
                 >
                   <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300 shadow-[0_0_16px_4px_rgba(52,211,153,0.6)]" />
@@ -250,7 +432,7 @@ export function About() {
                 </span>
               </div>
 
-              <div className="absolute -left-1 top-[8%] z-20 animate-float sm:-left-3" style={{ animationDelay: '-1.8s' }}>
+              <div className="pointer-events-none absolute -left-1 top-[8%] z-20 animate-float sm:-left-3" style={{ animationDelay: '-1.8s' }}>
                 <div className="glass-subtle flex items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-[0_20px_40px_-22px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)]">
                   <span className="grid h-8 w-8 place-items-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
                     <Code2 className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
@@ -267,7 +449,7 @@ export function About() {
               </div>
 
               <div
-                className="absolute -right-1 top-[17%] z-20 animate-float-slow sm:-right-3"
+                className="pointer-events-none absolute -right-1 top-[17%] z-20 animate-float-slow sm:-right-3"
                 style={{ animationDelay: '-3.6s' }}
               >
                 <div className="glass-subtle flex items-center gap-2 rounded-2xl px-3 py-2.5 shadow-[0_20px_40px_-22px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)]">
@@ -279,7 +461,7 @@ export function About() {
               </div>
 
               <div
-                className="absolute -right-1 bottom-[21%] z-20 animate-float sm:-right-3"
+                className="pointer-events-none absolute -right-1 bottom-[21%] z-20 animate-float sm:-right-3"
                 style={{ animationDelay: '-0.9s' }}
               >
                 <div className="glass-subtle flex items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-[0_20px_40px_-22px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)]">

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
@@ -39,8 +39,14 @@ export function Hero({ ready }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sizerRef = useRef<HTMLSpanElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '45%']);
+  const parallaxOpacity = useTransform(scrollYProgress, [0, 0.8], [0.7, 0]);
 
-  const titleLines = [...hero.firstName.split(' '), hero.lastName];
+  const titleLines = [hero.firstName, hero.lastName];
 
   useShatterTitle({
     lines: titleLines,
@@ -87,6 +93,12 @@ export function Hero({ ready }: HeroProps) {
         />
         <div className="absolute left-1/2 top-[12%] h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
       </div>
+
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 top-[18%] z-[1] hidden h-[min(58vw,680px)] w-[min(58vw,680px)] rounded-full border border-emerald-300/[0.08] bg-[radial-gradient(circle_at_35%_35%,rgba(52,211,153,0.12),rgba(34,211,238,0.035)_42%,transparent_70%)] blur-[1px] lg:block"
+        style={{ y: parallaxY, opacity: parallaxOpacity }}
+      />
 
       <div
         className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 items-center gap-4 2xl:flex"
@@ -138,9 +150,8 @@ export function Hero({ ready }: HeroProps) {
             <span
               ref={sizerRef}
               aria-hidden="true"
-              className="block w-fit select-none font-cinzel font-black uppercase text-transparent"
+              className="hero-name block w-fit select-none font-cinzel font-black uppercase text-transparent"
               style={{
-                fontSize: 'clamp(3.25rem, 10vw, 7.5rem)',
                 lineHeight: 1.06,
                 letterSpacing: '0.03em',
               }}
@@ -178,7 +189,7 @@ export function Hero({ ready }: HeroProps) {
             />
             <p
               className="font-mono text-[11px] font-semibold uppercase text-emerald-200 sm:text-xs md:text-[13px]"
-              style={{ letterSpacing: isHoveringSubtitle ? 'widest' : '0.27em' }}
+              style={{ letterSpacing: isHoveringSubtitle ? '0.38em' : '0.27em' }}
             >
               {hero.role}
             </p>
@@ -205,15 +216,15 @@ export function Hero({ ready }: HeroProps) {
             {hero.intro}
           </motion.p>
 
-          <motion.div {...reveal(0.44, 22, ready)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={hero.primaryCta.href} className="btn-primary group">
+          <motion.div {...reveal(0.44, 22, ready)} className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <a href={hero.primaryCta.href} className="btn-primary group w-full sm:w-auto">
               <span className="relative z-10">{hero.primaryCta.label}</span>
               <ArrowRight
                 className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </a>
-            <a href={hero.secondaryCta.href} className="btn-ghost group">
+            <a href={hero.secondaryCta.href} className="btn-ghost group w-full sm:w-auto">
               <Mail
                 className="h-4 w-4 text-emerald-300 transition-transform duration-300 group-hover:-rotate-6"
                 aria-hidden="true"
@@ -236,10 +247,10 @@ export function Hero({ ready }: HeroProps) {
 
           <motion.dl
             {...reveal(0.6, 18, ready)}
-            className="mt-8 flex w-fit max-w-full items-stretch divide-x divide-white/[0.08] rounded-2xl border border-white/[0.07] bg-white/[0.022] px-1 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm"
+            className="mt-8 flex w-full items-stretch divide-x divide-white/[0.08] rounded-2xl border border-white/[0.07] bg-white/[0.022] px-1 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm sm:w-fit sm:max-w-full"
           >
             {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col px-3.5 sm:px-6">
+              <div key={stat.label} className="flex flex-1 flex-col px-2.5 sm:flex-none sm:px-6">
                 <dt className="order-2 mt-1 font-mono text-[8px] font-medium uppercase tracking-[0.19em] text-slate-500 sm:text-[8.5px]">
                   {stat.label}
                 </dt>

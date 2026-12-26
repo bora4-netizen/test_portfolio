@@ -138,7 +138,7 @@ export function useShatterTitle({
     let dotTimer = 0;
     let resizeTimer = 0;
 
-    const activeLines = linesKey.split(' ');
+    const activeLines = lines;
 
     const pointer = {
       x: -9999,

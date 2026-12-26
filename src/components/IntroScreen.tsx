@@ -15,7 +15,7 @@ import {
 import { portfolio } from '../data/portfolio';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
-const DISPLAY_MS = 2300;
+const DISPLAY_MS = 1800;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface FloatingBadge {

@@ -130,7 +130,7 @@ export function TechStack() {
           subtitle={techStack.subtitle}
         />
 
-        <div className="relative mt-12 grid grid-cols-1 gap-5 md:mt-16 lg:grid-cols-[minmax(0,1fr)_240px_minmax(0,1fr)] lg:gap-x-6 lg:gap-y-6 xl:grid-cols-[minmax(0,1fr)_280px_minmax(0,1fr)] xl:gap-x-8">
+        <div className="relative mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_240px_minmax(0,1fr)] lg:gap-x-6 lg:gap-y-6 xl:grid-cols-[minmax(0,1fr)_280px_minmax(0,1fr)] xl:gap-x-8">
           <svg
             className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full lg:block"
             viewBox="0 0 1160 640"
@@ -205,13 +205,13 @@ export function TechStack() {
             ))}
           </svg>
 
-          <div className="relative z-10 order-1 flex flex-col items-center justify-center lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div className="relative z-10 order-1 flex flex-col items-center justify-center md:col-span-2 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.88 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: EASE }}
-              className="relative flex h-[264px] w-[264px] items-center justify-center sm:h-[286px] sm:w-[286px] lg:h-[232px] lg:w-[232px] xl:h-[280px] xl:w-[280px]"
+              className="relative flex h-[224px] w-[224px] items-center justify-center sm:h-[264px] sm:w-[264px] lg:h-[232px] lg:w-[232px] xl:h-[280px] xl:w-[280px]"
             >
               <div
                 className="absolute inset-[12%] rounded-full bg-emerald-500/25 blur-[54px]"
